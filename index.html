@@ -160,7 +160,7 @@
 /* timeline */
 .tl{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:14px 12px 10px}
 .tl svg{display:block;width:100%;height:auto}
-.tl text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl text{font-family:var(--mono);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
 .tlkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 8px 2px;font-size:13px;color:var(--ink-2)}
 .tlkey span{display:inline-flex;align-items:center;gap:6px}
 .tlkey svg{width:14px;height:14px}
@@ -233,7 +233,7 @@
   <section class="sec" id="events-sec">
   <h2>Every event</h2>
   <div class="seg" role="radiogroup" aria-label="Filter events" id="filt"></div>
-  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>When</th><th>What came in</th><th>Right call</th><th id="col-c">Claude</th><th>Policy as code</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll" style="max-height:720px;overflow:auto"><table class="t" id="cases"><thead><tr><th>#</th><th>When</th><th>What came in</th><th>Right call</th><th id="col-c">Claude</th><th>Policy as code</th></tr></thead><tbody></tbody></table></div>
   </section>
 
 </div>
