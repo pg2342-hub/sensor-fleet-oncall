@@ -24,7 +24,9 @@ Gate: at least 38 of 40 right and 0 missed alerts, on every run.
 |---|---|---|---|---|
 | Page on every alert | 13 of 40 | 0 | 34 (22 at night) | NO-GO |
 | Policy as code (`oncall/rules.py`) | 36 of 40 | 0 | 9 | NO-GO |
-| Claude + guardrails, 3 runs | see the demo page | | | |
+| Claude + guardrails, 3 runs (`claude-opus-5-5`) | 40 of 40 on every run | 0 | 9 | GO |
+
+The first Claude run got 39 of 40 twice: it paged on fog at one site because SOC messages did not show which other sites in the region had the same symptom, so rule 6 (several sites at once is weather) could not apply. Message events now carry that list with each site's region, the same as new incidents, and the rerun is 40 of 40 on all three runs. The guardrails changed no decisions on these runs.
 
 The hand-coded policy reads telemetry well but cannot read the SOC's messages, so it answers "is someone looking at this?" with a generic reply instead of adding it to the page already open, and it mistakes a camera knocked out of line in a storm for weather because another site in the region has an old open problem.
 
