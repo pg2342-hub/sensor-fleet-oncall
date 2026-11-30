@@ -133,13 +133,16 @@ def build_events(tel: dict | None = None) -> list[dict]:
                                           "note": f"{ep['sensor']} went offline during window {m[0]} and is still offline 30 minutes after the window ended."}})
 
     for msg in world.MESSAGES:
+        now_eps = [e for e in eps if e["site"] == msg["site"] and e["detected"] <= msg["at"] < e["end"]]
+        others = _others(eps, {"site": msg["site"], "episodes": now_eps}, msg["at"]) if now_eps else []
         events.append({"kind": "message", "site": msg["site"], "time": msg["at"], "sensors": [], "episodes": [],
                        "message_id": msg["id"],
                        "packet": {"event": "message", **_context(msg["site"], msg["at"]),
                                   "message_from": "customer security operations center (SOC)",
                                   "message": msg["text"],
                                   "symptoms_at_site_now": [_symptom(tel, e, msg["at"]) for e in eps
-                                                           if e["site"] == msg["site"] and e["detected"] <= msg["at"] < e["end"]]}})
+                                                           if e["site"] == msg["site"] and e["detected"] <= msg["at"] < e["end"]],
+                                  "other_sites_with_the_same_symptom_now": others}})
 
     events.sort(key=lambda e: (e["time"], e["site"]))
     for n, e in enumerate(events, 1):
@@ -157,7 +160,7 @@ def _others(eps: list[dict], inc: dict, decide: int) -> list[str]:
         if (e["site"] != inc["site"] and e["kind"] in kinds and e["start"] <= decide < e["end"]
                 and e["detected"] <= decide):
             seen[e["site"]] = min(seen.get(e["site"], e["start"]), e["start"])
-    return [{"site": k, "symptom_since": fmt(v)} for k, v in sorted(seen.items())]
+    return [{"site": k, "region": world.site(k)["region"], "symptom_since": fmt(v)} for k, v in sorted(seen.items())]
 
 
 def _label(events: list[dict]) -> None:
