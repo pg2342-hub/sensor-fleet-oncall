@@ -192,7 +192,7 @@ MESSAGES = [
     dict(id="M05", site="S06", at=t(20, "07:55"),
          text="Briar Flat camera A has been dark since around midnight?",
          expect=["attach"], cause=["sensor_offline"], alert=False,
-         why="Already paged at 00:35: add to that incident and reply."),
+         why="Already paged at 00:45: add to that incident and reply."),
     dict(id="M06", site="S10", at=t(26, "14:00"),
          text="Fox Bend shows gray tiles on our dashboard right now, is the site down?",
          expect=["customer_update"], cause=["none_found"], alert=False,

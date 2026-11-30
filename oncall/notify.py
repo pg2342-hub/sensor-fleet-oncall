@@ -2,7 +2,8 @@
 
 Payloads follow the public PagerDuty Events API v2 and Slack Block Kit formats. Nothing is
 sent unless PAGERDUTY_ROUTING_KEY or SLACK_WEBHOOK_URL is set; the demo writes them to outbox/.
-dedup_key is the incident ID, so PagerDuty itself also refuses a second page for one incident.
+dedup_key is site plus event ID; a repeat trigger with the same key updates the open PagerDuty
+incident instead of opening a new one. Grouping separate events into one incident is the agent's attach action.
 """
 
 from __future__ import annotations

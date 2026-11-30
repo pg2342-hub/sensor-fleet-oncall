@@ -25,7 +25,8 @@ class Events(unittest.TestCase):
     def test_packets_hold_no_future(self):
         for e in self.events:
             for s in e["packet"].get("symptoms", []):
-                self.assertLessEqual(s["minutes_so_far"], e["time"] - world.t(1, "00:00") + 1)
+                day, hhmm = s["detected"].split()[1:]
+                self.assertLessEqual(world.t(int(day), hhmm), e["time"])
 
     def test_packets_hold_no_labels(self):
         for e in self.events:

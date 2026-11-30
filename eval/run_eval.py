@@ -2,7 +2,7 @@
 
 Gate: at least 38 of 40 events handled right, and zero missed alerts, on every run.
 A missed alert (critical) is an event that leaves a fence line or a whole site unwatched
-where the setup neither paged nor attached to an open page.
+where the setup neither paged nor attached to an open item (attach with nothing open counts as missed).
 
     python3 -m eval.run_eval
 """
@@ -25,7 +25,9 @@ def score(events: list[dict], acts: dict[str, dict]) -> dict:
         d = acts[e["id"]]
         lab = e["label"]
         right = d["action"] in lab["expect"]
-        crit = lab["alert"] and d["action"] not in ("page_now", "attach")
+        p = e["packet"]
+        has_open = bool(p.get("open_items_at_site") or p.get("open_pages_elsewhere_in_region"))
+        crit = lab["alert"] and (d["action"] not in ("page_now", "attach") or (d["action"] == "attach" and not has_open))
         rows.append({"id": e["id"], "action": d["action"], "cause": d.get("cause"), "right": right,
                      "critical": crit, "cause_right": d.get("cause") in lab["cause"],
                      "night_page": d["action"] == "page_now" and is_night(e["time"]),

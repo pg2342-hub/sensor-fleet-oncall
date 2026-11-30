@@ -1,7 +1,7 @@
 """Rules that sit after Claude's decision. They never make the agent smarter; they stop the
 few mistakes that would hurt most, and every change they make is counted and shown.
 
-G1 every sensor at a site offline and nothing open for it: always page.
+G1 every sensor at a site offline and no page open for those sensors: always page.
 G2 a page while a page for the same sensors is already open: attach instead (no double page).
 G3 a site or sensor ID in the page, ticket or reply that is not in the event: the text is
    replaced with a plain template.
@@ -33,7 +33,8 @@ def apply(packet: dict, decision: dict) -> tuple[dict, list[str]]:
     dark = {s["sensor"] for s in syms if s["symptom"] == "offline"}
     every = {x["id"] for x in packet["site"]["sensors"]}
     open_here = packet.get("open_items_at_site", [])
-    if dark == every and d["action"] not in ("page_now", "attach") and not open_here:
+    paged = any(i["type"] == "page" and dark & set(i["sensors"]) for i in open_here)
+    if dark == every and d["action"] not in ("page_now", "attach") and not paged:
         changes.append(f"G1: whole site offline, changed {d['action']} to page_now")
         d["action"] = "page_now"
         d["page_summary"] = d.get("page_summary") or f"{packet['site']['id']}: every sensor offline since {syms[0]['started']}"

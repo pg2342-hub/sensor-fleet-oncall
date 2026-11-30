@@ -86,6 +86,7 @@
 .t tbody tr{cursor:pointer}
 @media (max-width:1000px){.dsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
+ .seg button{padding:0 10px;font-size:13px}
  .panes{grid-template-columns:minmax(0,1fr)}
  .pane+.pane{border-left:0;border-top:1px solid var(--rule)}
  .strip.s40{grid-template-columns:repeat(20,minmax(0,1fr))}
@@ -124,7 +125,7 @@
 
   <section class="sec" id="dash-sec">
   <h2>Pilot dashboard</h2>
-  <p class="cap">Each site is scored every week against the pilot scorecard. A site with one miss is on watch; two or more is off track. Select a site for its numbers and its events that week.</p>
+  <p class="cap" id="dash-cap">Each site is scored every week against the pilot scorecard. A site with one miss is on watch; two or more is off track. Select a site for its numbers and its events that week.</p>
   <div class="dash">
     <div class="dtop"><div class="seg" role="radiogroup" aria-label="Pilot week" id="weeks"></div></div>
     <div class="dsum" id="dsum"></div>
@@ -187,6 +188,7 @@ $('#gate-rule').textContent=D.gate;
 const best=D.claude?D.claude.runs[0].decisions:null;
 $('#viewer-cap').textContent=best?'Pick any event, or select a square above. Left is the packet the agent got, with only what was known at that moment. Right is Claude\'s decision from run 1, after the guardrails.':'Pick any event, or select a square above. Left is the packet the agent got. Claude\'s decisions appear here once the claude runs Action has run; until then the right side shows the policy-as-code decision.';
 $('#howp').textContent=D.how;
+$('#dash-cap').textContent+=best?' Pages, tickets and missed alerts use Claude run 1.':' Pages, tickets and missed alerts use the policy-as-code decisions until Claude has run.';
 
 // viewer
 const sel=$('#evsel');

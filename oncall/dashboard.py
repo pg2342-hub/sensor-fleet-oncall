@@ -46,7 +46,7 @@ def usable_view(tel: dict, site_id: str, week: int) -> float:
 
 def soc_sim(site_id: str, week: int, seed: int = 11) -> dict:
     rng = random.Random(f"{seed}-{site_id}-{week}")
-    false = _FALSE_BASE.get(site_id, 2) if week == 1 else rng.randint(0, 4)
+    false = _FALSE_BASE.get(site_id, rng.randint(1, 6)) if week == 1 else rng.randint(0, 4)
     if week == 2 and site_id in _FALSE_BASE:
         false = 5
     real = rng.choice([0, 0, 0, 1])
