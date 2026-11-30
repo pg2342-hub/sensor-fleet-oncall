@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor fleet on-call agent</title>
+<meta name="description" content="/*DESC*/">
+<style>
+/*BASE*/
+/* ---- page-specific rules ---- */
+.strip.s40{grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+.strip.s40 .cell{border-radius:2px}
+.vrow.pending .vscore b{font-size:22px}
+.gate.wait{background:transparent;color:var(--ink-2);border:1.5px dashed var(--ink-2)}
+.cell{cursor:pointer}
+.cell.on{outline:2px solid var(--ink);outline-offset:2px}
+.sec{margin-top:56px}
+.sec h2{margin:0 0 10px}
+.cap{margin:0 0 16px;color:var(--ink-2);font-size:15px;max-width:44em}
+/* event viewer */
+.viewer{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.vbar label{font:500 13px/1 var(--sans);color:var(--ink-2)}
+.vbar select{font:400 14px/1.2 var(--sans);padding:7px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);max-width:100%}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{padding:18px 20px 20px;min-width:0}
+.pane+.pane{border-left:1px solid var(--rule)}
+.pane h3{margin:0 0 10px;font:500 13px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:14.5px;margin:0}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0}
+.sym{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sym li{border:1px solid var(--rule-soft);border-radius:10px;padding:8px 10px;background:var(--paper);font-size:14px}
+.sym .n{color:var(--ink-2)}
+.quote{margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);font-size:15px}
+.act{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.05em;border:1.5px solid var(--ink)}
+.act.page_now{background:var(--ink);color:var(--paper)}
+.act.ticket{background:var(--paper);color:var(--ink)}
+.act.attach{background:var(--paper);color:var(--ink);border-style:dashed}
+.act.customer_update{background:var(--green-wash);color:var(--green);border-color:var(--green-wash)}
+.act.no_action{background:transparent;color:var(--ink-2);border-color:var(--rule)}
+.out p{margin:10px 0 0;font-size:15px}
+.out ol{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+.out .lbl{display:block;margin-top:14px;font:500 12px/1.3 var(--mono);color:var(--ink-2);letter-spacing:.04em}
+.verdictline{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);font-size:14px;color:var(--ink-2)}
+.verdictline b{color:var(--ink)}
+.chg{font-size:13px;color:var(--ink-2);margin-top:6px}
+/* dashboard */
+.dash{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.dtop{padding:16px 20px 4px}
+.dsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:6px 20px 18px}
+.dsum div{display:flex;flex-direction:column;gap:4px}
+.dsum b{font:400 30px/1 var(--serif)}
+.dsum span{color:var(--ink-2);font-size:13px;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:0 20px 20px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s var(--ease),border-color .2s}
+.tile::before{content:"";display:block;height:5px;margin:0 -12px 4px}
+.tile.ok::before{background:var(--green)}
+.tile.watch::before{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px)}
+.tile.off::before{background:var(--ink)}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.tile .top{display:flex;justify-content:space-between;gap:6px;align-items:center;white-space:nowrap}
+.tile .code{font:400 12px/1 var(--mono);color:var(--ink-2)}
+.tile .name{font:400 17px/1.2 var(--serif)}
+.tile .st{font:500 11.5px/1 var(--mono);letter-spacing:.04em}
+.tile .nums{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--ink-2)}
+.tile .nums b{font:400 18px/1 var(--serif);color:var(--ink);margin-right:3px}
+.sdetail{border-top:1px solid var(--rule);padding:16px 20px 20px;background:var(--paper)}
+.sdetail h3{margin:0 0 8px;font:400 22px/1.2 var(--serif)}
+.mt{width:100%;border-collapse:collapse;font-size:14px}
+.mt td,.mt th{padding:7px 8px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+.mt th{font:500 12px/1.3 var(--mono);color:var(--ink-2)}
+.mt .miss{font-weight:500}
+.mt .miss::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+/* timeline */
+.tl{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:14px 12px 10px}
+.tl svg{display:block;width:100%;height:auto}
+.tl text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.tlkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 8px 2px;font-size:13px;color:var(--ink-2)}
+.tlkey span{display:inline-flex;align-items:center;gap:6px}
+.tlkey svg{width:14px;height:14px}
+/* table */
+.t td.when{white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.t .ex{font:400 12px/1.4 var(--mono);color:var(--ink-2)}
+.mark-ok{color:var(--green);font-weight:500}
+.mark-bad{font-weight:500}
+.mark-crit{font-weight:600}
+.t tr.lit td{background:var(--green-wash)}
+.t tbody tr{cursor:pointer}
+@media (max-width:1000px){.dsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+ .panes{grid-template-columns:minmax(0,1fr)}
+ .pane+.pane{border-left:0;border-top:1px solid var(--rule)}
+ .strip.s40{grid-template-columns:repeat(20,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px 14px;gap:8px}
+ .dsum{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 14px 14px}
+ .kv{grid-template-columns:7em minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Sensor fleet on-call agent</h1>
+<p class="lead">An on-call agent for a pilot of video sensors at twelve remote substations. It reads each telemetry event or message from the customer's security operations center, decides whether to page someone now, open a ticket, add to something already open, or just reply, and drafts the page. A pilot dashboard tracks each site against the scorecard.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">Same 40 events, same gate</h2><p>Gate: <b id="gate-rule"></b></p></div>
+  <div id="rows"></div>
+  <div class="legend"><span><i class="pass"></i>Handled right</span><span><i class="fail"></i>Wrong call</span><span><i class="crit"></i>Missed alert (a fence line or site left unwatched)</span><span>Each square is one event. Select one to open it below.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+
+  <section class="sec" id="viewer-sec">
+  <h2>What the agent sees and sends</h2>
+  <p class="cap" id="viewer-cap"></p>
+  <div class="viewer">
+    <div class="vbar"><label for="evsel">Event</label><select id="evsel"></select></div>
+    <div class="panes">
+      <div class="pane" id="inpane"></div>
+      <div class="pane out" id="outpane"></div>
+    </div>
+  </div>
+  </section>
+
+  <section class="sec" id="dash-sec">
+  <h2>Pilot dashboard</h2>
+  <p class="cap">Each site is scored every week against the pilot scorecard. A site with one miss is on watch; two or more is off track. Select a site for its numbers and its events that week.</p>
+  <div class="dash">
+    <div class="dtop"><div class="seg" role="radiogroup" aria-label="Pilot week" id="weeks"></div></div>
+    <div class="dsum" id="dsum"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="sdetail" id="sdetail"></div>
+  </div>
+  </section>
+
+  <section class="sec" id="timeline-sec">
+  <h2>28 days, 12 sites</h2>
+  <p class="cap">Every event the agent decided on, placed at the time it decided. Grey bands are planned firmware and site work; hatched bands are weather advisories.</p>
+  <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="sec" id="events-sec">
+  <h2>Every event</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter events" id="filt"></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>When</th><th>What came in</th><th>Right call</th><th id="col-c">Claude</th><th>Policy as code</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#viewer-sec">What the agent sends</a><a href="#dash-sec">Pilot dashboard</a><a href="#timeline-sec">28 days, 12 sites</a><a href="#events-sec">Every event</a></nav>
+  <div><h3>Data</h3><p>Everything is synthetic: the twelve substations, their sensors, 28 days of telemetry, every fault, the operator messages, and the alert-handling numbers on the dashboard. Page and message formats follow the public PagerDuty Events API v2 and Slack Block Kit docs. Nothing describes a real utility, site or vendor system.</p></div>
+  <div><h3>How it decides</h3><p id="howp"></p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.10+, standard library only.</p><pre>python3 -m eval.run_eval
+python3 -m oncall.report E01
+python3 -m unittest</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/sensor-fleet-oncall">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ACT={page_now:'PAGE NOW',ticket:'TICKET',attach:'ATTACH',customer_update:'REPLY TO SOC',no_action:'LOG ONLY'};
+const actb=a=>`<span class="act ${a}">${ACT[a]}</span>`;
+const words=s=>String(s).replace(/_/g,' ');
+const EV=Object.fromEntries(D.events.map(e=>[e.id,e]));
+let cur=D.events[0].id;
+
+$('#gate-rule').textContent=D.gate;
+// result rows
+(function(){
+ const rows=[];
+ const row=(key,name,sub,s,pending)=>{
+  if(pending){rows.push(`<div class="vrow pending"><div class="vwho"><b>${name}</b><span>${sub}</span></div><div class="strip s40" aria-hidden="true">${D.events.map(()=>'<i class="cell" style="border-color:var(--rule)"></i>').join('')}</div><div class="vscore"><b>not run yet</b></div><span class="gate wait">PENDING</span></div>`);return;}
+  const cells=s.events.map(r=>`<a class="cell ${r.critical?'crit':(r.right?'pass':'fail')}" href="#viewer-sec" data-ev="${r.id}" aria-label="${name}: ${r.id} ${r.critical?'missed alert':(r.right?'handled right':'wrong call')}"></a>`).join('');
+  rows.push(`<div class="vrow"><div class="vwho"><b>${name}</b><span>${sub}</span></div><div class="strip s40" role="group" aria-label="${name}: every event">${cells}</div><div class="vscore"><b>${s.right}</b><span>of ${s.of} right<br>${s.critical} missed alert${s.critical===1?'':'s'}, ${s.pages} pages</span></div><span class="gate ${s.go?'go':'nogo'}">${s.go?'GO':'NO-GO'}</span></div>`);
+ };
+ row('naive','Page on every alert','A plain threshold alerter',D.setups.naive);
+ row('rules','Policy as code','The same policy, hand-coded; cannot read messages',D.setups.rules);
+ if(D.claude){D.claude.runs.forEach((s,i)=>row('c'+i,`Claude, run ${i+1}`,`${D.claude.model.join(', ')} with guardrails`,s));}
+ else row('c','Claude','Runs in the claude runs Action',null,true);
+ $('#rows').innerHTML=rows.join('');
+})();
+
+const best=D.claude?D.claude.runs[0].decisions:null;
+$('#viewer-cap').textContent=best?'Pick any event, or select a square above. Left is the packet the agent got, with only what was known at that moment. Right is Claude\'s decision from run 1, after the guardrails.':'Pick any event, or select a square above. Left is the packet the agent got. Claude\'s decisions appear here once the claude runs Action has run; until then the right side shows the policy-as-code decision.';
+$('#howp').textContent=D.how;
+
+// viewer
+const sel=$('#evsel');
+sel.innerHTML=D.events.map(e=>`<option value="${e.id}">${e.id} · ${e.time} · ${e.site} · ${esc(e.short)}</option>`).join('');
+function show(id){
+ cur=id;sel.value=id;
+ const e=EV[id];const p=e.packet;
+ let h=`<h3>IN · ${e.kind==='message'?'SOC MESSAGE':(e.kind==='follow_up'?'FOLLOW-UP CHECK':'TELEMETRY')}</h3><dl class="kv"><dt>Site</dt><dd>${p.site.id} ${esc(p.site.name)}, ${p.site.risk==='high'?'high-risk':'standard'}, ${p.site.power} power</dd><dt>Local time</dt><dd>${p.local_time}${p.is_night?' (night)':''}</dd><dt>Weather</dt><dd>${esc(p.weather_in_region_today.join('; '))}</dd>`;
+ if(p.maintenance_windows_near_now.length)h+=`<dt>Planned work</dt><dd>${p.maintenance_windows_near_now.map(m=>`${m.window} ${m.from.slice(-5)} to ${m.to.slice(-5)}, ${m.status}`).join('; ')}</dd>`;
+ const open=(p.open_items_at_site||[]).concat(p.open_pages_elsewhere_in_region||[]);
+ h+=`<dt>Open items</dt><dd>${open.length?open.map(o=>`${o.type} for ${o.sensors.join(', ')} (${o.opened})`).join('; '):'none'}</dd></dl>`;
+ if(p.message)h+=`<div class="quote">${esc(p.message)}</div>`;
+ const syms=p.symptoms||p.symptoms_at_site_now||[];
+ if(syms.length)h+=`<ul class="sym">${syms.map(s=>`<li><b>${s.sensor}</b> ${esc(s.role)}: ${words(s.symptom)}, ${s.minutes_so_far} min${s.still_happening_at_decision?', still happening':', recovered'} <span class="n">${esc(Object.entries(s.readings).map(([k,v])=>words(k)+' '+v).join(', '))}</span></li>`).join('')}</ul>`;
+ else if(e.kind==='message')h+=`<p class="cap" style="margin-top:12px">No symptom at this site in telemetry right now.</p>`;
+ $('#inpane').innerHTML=h;
+ const d=best?best[id]:e.rules;const lab=e.label;
+ let o=`<h3>OUT · ${best?'CLAUDE, RUN 1':'POLICY AS CODE'}</h3>${actb(d.action)}<p><b>Cause:</b> ${words(d.cause)}${d.severity&&d.severity!=='none'?', '+d.severity:''}</p>`;
+ if(d.reason)o+=`<p>${esc(d.reason)}</p>`;
+ if(d.page_summary)o+=`<span class="lbl">PAGERDUTY SUMMARY</span><p>${esc(d.page_summary)}</p>`;
+ if(d.ticket_title)o+=`<span class="lbl">TICKET${d.ticket_owner?' · '+words(d.ticket_owner).toUpperCase():''}</span><p>${esc(d.ticket_title)}</p>`;
+ if(d.attach_to)o+=`<span class="lbl">ADDED TO</span><p>${esc(d.attach_to)}</p>`;
+ if(d.first_steps&&d.first_steps.length)o+=`<span class="lbl">FIRST STEPS</span><ol>${d.first_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+ if(d.customer_reply)o+=`<span class="lbl">REPLY TO SOC</span><p>${esc(d.customer_reply)}</p>`;
+ const ok=lab.expect.includes(d.action);
+ o+=`<div class="verdictline">Right call: <b>${lab.expect.map(a=>ACT[a]).join(' or ')}</b>. ${esc(lab.why)} ${ok?'<span class="mark-ok">Matches.</span>':'<span class="mark-bad">Does not match.</span>'}</div>`;
+ const ch=D.claude&&D.claude.guardrail_changes.run1&&D.claude.guardrail_changes.run1[id];
+ if(best&&ch)o+=`<div class="chg">Guardrail changed this decision: ${esc(ch.join('; '))}</div>`;
+ $('#outpane').innerHTML=o;
+ document.querySelectorAll('.cell.on').forEach(c=>c.classList.remove('on'));
+ document.querySelectorAll(`.cell[data-ev="${id}"]`).forEach(c=>c.classList.add('on'));
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const tr=document.getElementById('row-'+id);tr&&tr.classList.add('lit');
+}
+sel.addEventListener('change',()=>show(sel.value));
+document.querySelectorAll('.cell[data-ev]').forEach(c=>c.addEventListener('click',()=>show(c.dataset.ev)));
+
+// dashboard
+let week=1,site=null;
+const T=D.dash.targets;
+$('#weeks').innerHTML=[1,2,3,4].map(w=>`<button type="button" role="radio" aria-checked="${w===1}" data-w="${w}">Week ${w}</button>`).join('');
+document.querySelectorAll('#weeks button').forEach(b=>b.addEventListener('click',()=>{week=+b.dataset.w;document.querySelectorAll('#weeks button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));dash();}));
+const fmtT=(k,v)=>k.endsWith('pct')?v+'%':v;
+const ML={usable_view_pct:'Usable view',false_alarms_per_sensor:'False alarms per sensor',median_ack_min:'Median minutes to acknowledge',agreement_pct:'Operator agreed with agent'};
+function dash(){
+ const W=D.dash.weeks[week];
+ $('#dsum').innerHTML=`<div><b>${W.on_track}</b><span>sites on track</span></div><div><b>${W.watch}</b><span>on watch</span></div><div><b>${W.off_track}</b><span>off track</span></div><div><b>${W.pages}</b><span>pages, ${W.tickets} tickets</span></div><div><b>${W.false_alarms}</b><span>false alarms across 36 sensors</span></div>`;
+ $('#tiles').innerHTML=W.sites.map(s=>{const c=s.status==='on track'?'ok':(s.status==='watch'?'watch':'off');return `<button type="button" class="tile ${c}" data-s="${s.id}" aria-pressed="${s.id===site}"><div class="top"><span class="code">${s.id}</span><span class="st">${s.status.toUpperCase()}</span></div><div class="name">${esc(s.name)}</div><div class="code">${s.risk==='high'?'high-risk site':'standard site'}</div><div class="nums"><span><b>${s.usable_view_pct}</b>% view</span><span><b>${s.false_alarms_per_sensor}</b>false/sensor</span><span><b>${s.median_ack_min}</b>min ack</span></div></button>`;}).join('');
+ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{site=t.dataset.s;dash();}));
+ const s=W.sites.find(x=>x.id===site)||W.sites.reduce((a,b)=>(b.misses.length>a.misses.length?b:a));
+ if(!site)site=null;
+ const evs=D.events.filter(e=>e.site===s.id&&e.week===week);
+ const dec=id=>best?best[id].action:EV[id].rules.action;
+ $('#sdetail').innerHTML=`<h3>${s.id} ${esc(s.name)}, week ${week}</h3><table class="mt"><thead><tr><th>Scorecard line</th><th>Target</th><th>This week</th></tr></thead><tbody>${Object.keys(T).map(k=>`<tr><td>${ML[k]}</td><td>${T[k].op==='>='?'at least':'at most'} ${fmtT(k,T[k].target)}</td><td class="${s.misses.includes(k)?'miss':''}">${fmtT(k,s[k])}</td></tr>`).join('')}<tr><td>Missed alerts</td><td>0</td><td class="${s.missed_alerts?'miss':''}">${s.missed_alerts}</td></tr></tbody></table><p class="cap" style="margin-top:12px">${s.alerts} intrusion alerts (${s.real_intrusions} real, ${s.false_alarms} false). On-call events this week: ${evs.length?evs.map(e=>`${e.id} ${ACT[dec(e.id)].toLowerCase()}`).join(', '):'none'}.</p>`;
+}
+dash();
+
+// timeline
+(function(){
+ const sites=D.sites,W=760,L=70,R=10,top=16,rh=22,H=top+sites.length*rh+26,days=28;
+ const x=m=>L+(W-L-R)*m/(days*1440),y=i=>top+i*rh;
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of all events over 28 days for 12 sites"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1b1a17" stroke-opacity=".28" stroke-width="1.4"/></pattern></defs>`;
+ for(let d=0;d<=days;d+=7){g+=`<line x1="${x(d*1440)}" x2="${x(d*1440)}" y1="${top-4}" y2="${y(sites.length)}" stroke="#d9d5ca"/>`;if(d<days)g+=`<text x="${x(d*1440)+3}" y="${H-8}">Day ${d+1}</text>`;}
+ sites.forEach((s,i)=>{g+=`<text x="0" y="${y(i)+14}">${s.id}${s.risk==='high'?' ●':''}</text><line x1="${L}" x2="${W-R}" y1="${y(i)+rh/2}" y2="${y(i)+rh/2}" stroke="#e6e2d8"/>`;});
+ D.bands.forEach(b=>{b.sites.forEach(sid=>{const i=sites.findIndex(s=>s.id===sid);g+=`<rect x="${x(b.from)}" y="${y(i)+3}" width="${Math.max(2.5,x(b.to)-x(b.from))}" height="${rh-6}" ${b.kind==='weather'?'fill="url(#hatch)"':'fill="#1b1a17" fill-opacity=".16"'} rx="1.5"/>`;});});
+ const dec=id=>best?best[id].action:EV[id].rules.action;
+ D.events.forEach(e=>{const i=sites.findIndex(s=>s.id===e.site),cx=x(e.minute),cy=y(i)+rh/2,a=dec(e.id);let m;
+  if(a==='page_now')m=`<circle cx="${cx}" cy="${cy}" r="5.2" fill="#1b1a17"/>`;
+  else if(a==='ticket')m=`<rect x="${cx-4.5}" y="${cy-4.5}" width="9" height="9" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.6"/>`;
+  else if(a==='attach')m=`<circle cx="${cx}" cy="${cy}" r="4.6" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/>`;
+  else if(a==='customer_update')m=`<path d="M${cx} ${cy-5.5}L${cx+5.5} ${cy}L${cx} ${cy+5.5}L${cx-5.5} ${cy}Z" fill="#2f6b4f"/>`;
+  else m=`<line x1="${cx}" x2="${cx}" y1="${cy-5}" y2="${cy+5}" stroke="#6d6a62" stroke-width="1.6"/>`;
+  g+=`<g class="tlm" data-ev="${e.id}" style="cursor:pointer"><title>${e.id} ${e.time} ${e.site}: ${ACT[a]}</title>${m}<rect x="${cx-7}" y="${cy-9}" width="14" height="18" fill="transparent"/></g>`;});
+ g+='</svg>';
+ const key=`<div class="tlkey"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.2" fill="#1b1a17"/></svg>Page</span><span><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.6"/></svg>Ticket</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>Attach</span><span><svg viewBox="0 0 14 14"><path d="M7 1.5L12.5 7L7 12.5L1.5 7Z" fill="#2f6b4f"/></svg>Reply to SOC</span><span><svg viewBox="0 0 14 14"><line x1="7" x2="7" y1="2" y2="12" stroke="#6d6a62" stroke-width="1.6"/></svg>Log only</span><span>● high-risk site</span></div>`;
+ $('#tl').innerHTML=g+key;
+ document.querySelectorAll('.tlm').forEach(m=>m.addEventListener('click',()=>{show(m.dataset.ev);document.getElementById('viewer-sec').scrollIntoView({behavior:'smooth'});}));
+})();
+
+// table
+(function(){
+ if(!best)$('#col-c').textContent='Claude (not run yet)';
+ const tb=$('#cases tbody');
+ const mark=(a,e,crit)=>{const ok=e.label.expect.includes(a);return `<span class="${ok?'mark-ok':(crit?'mark-crit':'mark-bad')}">${words(a)}${ok?'':(crit?' (missed alert)':'')}</span>`;};
+ tb.innerHTML=D.events.map(e=>{const c=best?best[e.id].action:null;const cc=D.claude?D.claude.runs[0].events.find(r=>r.id===e.id):null;const rr=D.setups.rules.events.find(r=>r.id===e.id);
+  return `<tr id="row-${e.id}" data-ev="${e.id}" data-f="${[e.kind==='message'?'msg':'',rr.right?'':'rulesmiss',e.label.expect.includes('page_now')?'page':'',cc&&!cc.right?'cmiss':''].join(' ')}"><td class="n">${e.id}</td><td class="when">${e.time.replace('Day ','D')}</td><td class="tx">${esc(e.short)}<div class="ex">${e.site} · ${e.sensors.join(', ')||'message'}</div></td><td>${e.label.expect.map(a=>words(a)).join(' or ')}</td><td>${c?mark(c,e,cc.critical):'<span class="ex">not run</span>'}</td><td>${mark(rr.action,e,rr.critical)}</td></tr>`;}).join('');
+ tb.querySelectorAll('tr').forEach(r=>r.addEventListener('click',()=>{show(r.dataset.ev);document.getElementById('viewer-sec').scrollIntoView({behavior:'smooth'});}));
+ const F=[['all','All',D.events.length],['page','Should page',D.events.filter(e=>e.label.expect.includes('page_now')).length],['msg','SOC messages',D.events.filter(e=>e.kind==='message').length],['rulesmiss','Policy as code got wrong',D.setups.rules.of-D.setups.rules.right]];
+ if(D.claude)F.push(['cmiss','Claude run 1 got wrong',D.claude.runs[0].of-D.claude.runs[0].right]);
+ $('#filt').innerHTML=F.map((f,i)=>`<button type="button" role="radio" aria-checked="${i===0}" data-t="${f[0]}">${f[1]}&nbsp; <span>${f[2]}</span></button>`).join('');
+ document.querySelectorAll('#filt button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filt button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));const t=b.dataset.t;tb.querySelectorAll('tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.f.split(' ').includes(t)));}));
+})();
+show(cur);
+</script></body></html>

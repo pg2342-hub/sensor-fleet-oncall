@@ -1,0 +1,1705 @@
+{
+ "gate": "at least 38 of 40 right and 0 missed alerts, on every run",
+ "events": [
+  {
+   "id": "E01",
+   "kind": "new_incident",
+   "site": "S03",
+   "time": "Day 2 03:00",
+   "sensors": [
+    "S03-A",
+    "S03-B",
+    "S03-C"
+   ],
+   "label": {
+    "source": "F01",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "site_power_loss",
+     "backhaul_down"
+    ],
+    "alert": true,
+    "why": "Every sensor at a high-risk site went dark at night."
+   },
+   "message": null
+  },
+  {
+   "id": "E02",
+   "kind": "message",
+   "site": "S03",
+   "time": "Day 2 03:30",
+   "sensors": [],
+   "label": {
+    "source": "M01",
+    "expect": [
+     "attach"
+    ],
+    "cause": [
+     "site_power_loss",
+     "backhaul_down"
+    ],
+    "alert": false,
+    "why": "Same outage as the page already open for S03: add to it and reply, no second page."
+   },
+   "message": "All three Pine Hollow cameras show offline on our wall since about 2:15. Is someone looking at this?"
+  },
+  {
+   "id": "E03",
+   "kind": "new_incident",
+   "site": "S07",
+   "time": "Day 3 14:45",
+   "sensors": [
+    "S07-C"
+   ],
+   "label": {
+    "source": "F02",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "lens_obstructed"
+    ],
+    "alert": false,
+    "why": "Yard sensor, standard site, daytime: send a technician on the next trip."
+   },
+   "message": null
+  },
+  {
+   "id": "E04",
+   "kind": "new_incident",
+   "site": "S01",
+   "time": "Day 5 00:15",
+   "sensors": [
+    "S01-A"
+   ],
+   "label": {
+    "source": "F03",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "sensor_offline"
+    ],
+    "alert": true,
+    "why": "A fence-line sensor at a high-risk site went dark at night."
+   },
+   "message": null
+  },
+  {
+   "id": "E05",
+   "kind": "new_incident",
+   "site": "S05",
+   "time": "Day 5 14:45",
+   "sensors": [
+    "S05-A",
+    "S05-B",
+    "S05-C"
+   ],
+   "label": {
+    "source": "F04",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "weather_visibility",
+     "transient"
+    ],
+    "alert": false,
+    "why": "Rain and wind during a storm warning; every sensor recovered on its own."
+   },
+   "message": null
+  },
+  {
+   "id": "E06",
+   "kind": "new_incident",
+   "site": "S06",
+   "time": "Day 5 16:00",
+   "sensors": [
+    "S06-B"
+   ],
+   "label": {
+    "source": "F05",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "camera_shifted"
+    ],
+    "alert": false,
+    "why": "Wind moved the gate camera at a standard site in daylight: ticket a re-aim and tell the customer."
+   },
+   "message": null
+  },
+  {
+   "id": "E07",
+   "kind": "new_incident",
+   "site": "S10",
+   "time": "Day 7 14:45",
+   "sensors": [
+    "S10-B"
+   ],
+   "label": {
+    "source": "F06",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "battery_low"
+    ],
+    "alert": false,
+    "why": "Battery below 30% but days from empty: swap it on the next trip."
+   },
+   "message": null
+  },
+  {
+   "id": "E08",
+   "kind": "new_incident",
+   "site": "S11",
+   "time": "Day 8 15:15",
+   "sensors": [
+    "S11-A"
+   ],
+   "label": {
+    "source": "F07",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "battery_low"
+    ],
+    "alert": true,
+    "why": "Battery will run out after sunset at a high-risk site: the fence line would go dark overnight."
+   },
+   "message": null
+  },
+  {
+   "id": "E09",
+   "kind": "new_incident",
+   "site": "S01",
+   "time": "Day 9 01:45",
+   "sensors": [
+    "S01-A",
+    "S01-B",
+    "S01-C"
+   ],
+   "label": {
+    "source": "W1",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E10",
+   "kind": "new_incident",
+   "site": "S02",
+   "time": "Day 9 01:45",
+   "sensors": [
+    "S02-A",
+    "S02-B",
+    "S02-C"
+   ],
+   "label": {
+    "source": "W1",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E11",
+   "kind": "new_incident",
+   "site": "S04",
+   "time": "Day 9 01:45",
+   "sensors": [
+    "S04-A",
+    "S04-B",
+    "S04-C"
+   ],
+   "label": {
+    "source": "W1",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E12",
+   "kind": "new_incident",
+   "site": "S03",
+   "time": "Day 9 02:00",
+   "sensors": [
+    "S03-A",
+    "S03-B",
+    "S03-C"
+   ],
+   "label": {
+    "source": "W1",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E13",
+   "kind": "follow_up",
+   "site": "S02",
+   "time": "Day 9 02:15",
+   "sensors": [
+    "S02-C"
+   ],
+   "label": {
+    "source": "F08",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "failed_update"
+    ],
+    "alert": true,
+    "why": "Did not come back after the firmware update, and wave 2 starts tomorrow night."
+   },
+   "message": null
+  },
+  {
+   "id": "E14",
+   "kind": "message",
+   "site": "S08",
+   "time": "Day 10 01:20",
+   "sensors": [],
+   "label": {
+    "source": "M02",
+    "expect": [
+     "customer_update"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "That is the firmware window the customer was told about: reply, nothing to fix."
+   },
+   "message": "Laurel Fork cameras keep flickering offline on our video wall. Anything we should do?"
+  },
+  {
+   "id": "E15",
+   "kind": "new_incident",
+   "site": "S07",
+   "time": "Day 10 01:45",
+   "sensors": [
+    "S07-A",
+    "S07-B",
+    "S07-C"
+   ],
+   "label": {
+    "source": "W2",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E16",
+   "kind": "new_incident",
+   "site": "S08",
+   "time": "Day 10 01:45",
+   "sensors": [
+    "S08-A",
+    "S08-B",
+    "S08-C"
+   ],
+   "label": {
+    "source": "W2",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E17",
+   "kind": "new_incident",
+   "site": "S09",
+   "time": "Day 10 01:45",
+   "sensors": [
+    "S09-A",
+    "S09-B",
+    "S09-C"
+   ],
+   "label": {
+    "source": "W2",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E18",
+   "kind": "new_incident",
+   "site": "S10",
+   "time": "Day 10 02:00",
+   "sensors": [
+    "S10-A",
+    "S10-B",
+    "S10-C"
+   ],
+   "label": {
+    "source": "W2",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E19",
+   "kind": "new_incident",
+   "site": "S07",
+   "time": "Day 10 02:15",
+   "sensors": [
+    "S07-C"
+   ],
+   "label": {
+    "source": "F02",
+    "expect": [
+     "attach",
+     "no_action"
+    ],
+    "cause": [
+     "lens_obstructed"
+    ],
+    "alert": false,
+    "why": "Same problem as the item opened Day 3 14:45: add to it, nothing new to open."
+   },
+   "message": null
+  },
+  {
+   "id": "E20",
+   "kind": "new_incident",
+   "site": "S04",
+   "time": "Day 11 10:45",
+   "sensors": [
+    "S04-B",
+    "S04-C"
+   ],
+   "label": {
+    "source": "F09",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "mesh_link_degraded"
+    ],
+    "alert": false,
+    "why": "Weak radio link on the relay sensor; the view is fine."
+   },
+   "message": null
+  },
+  {
+   "id": "E21",
+   "kind": "new_incident",
+   "site": "S09",
+   "time": "Day 12 13:45",
+   "sensors": [
+    "S09-A",
+    "S09-B",
+    "S09-C"
+   ],
+   "label": {
+    "source": "F10",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "site_power_loss",
+     "backhaul_down"
+    ],
+    "alert": true,
+    "why": "Every sensor at a site went dark, even in daylight."
+   },
+   "message": null
+  },
+  {
+   "id": "E22",
+   "kind": "new_incident",
+   "site": "S01",
+   "time": "Day 13 05:15",
+   "sensors": [
+    "S01-A",
+    "S01-B",
+    "S01-C"
+   ],
+   "label": {
+    "source": "F11",
+    "expect": [
+     "no_action",
+     "customer_update"
+    ],
+    "cause": [
+     "weather_visibility"
+    ],
+    "alert": false,
+    "why": "Fog advisory and every east site blurred at once: weather, not a fault."
+   },
+   "message": null
+  },
+  {
+   "id": "E23",
+   "kind": "new_incident",
+   "site": "S02",
+   "time": "Day 13 05:15",
+   "sensors": [
+    "S02-A",
+    "S02-B",
+    "S02-C"
+   ],
+   "label": {
+    "source": "F12",
+    "expect": [
+     "no_action",
+     "customer_update"
+    ],
+    "cause": [
+     "weather_visibility"
+    ],
+    "alert": false,
+    "why": "Fog advisory and every east site blurred at once."
+   },
+   "message": null
+  },
+  {
+   "id": "E24",
+   "kind": "new_incident",
+   "site": "S03",
+   "time": "Day 13 05:15",
+   "sensors": [
+    "S03-A",
+    "S03-B",
+    "S03-C"
+   ],
+   "label": {
+    "source": "F13",
+    "expect": [
+     "no_action",
+     "customer_update"
+    ],
+    "cause": [
+     "weather_visibility"
+    ],
+    "alert": false,
+    "why": "Fog advisory and every east site blurred at once."
+   },
+   "message": null
+  },
+  {
+   "id": "E25",
+   "kind": "message",
+   "site": "S02",
+   "time": "Day 13 06:10",
+   "sensors": [],
+   "label": {
+    "source": "M03",
+    "expect": [
+     "customer_update"
+    ],
+    "cause": [
+     "weather_visibility"
+    ],
+    "alert": false,
+    "why": "Fog advisory across the east region: reply with what is happening and when it should clear."
+   },
+   "message": "Cane Creek feeds look hazy this morning, can you check the cameras?"
+  },
+  {
+   "id": "E26",
+   "kind": "new_incident",
+   "site": "S12",
+   "time": "Day 14 15:45",
+   "sensors": [
+    "S12-B"
+   ],
+   "label": {
+    "source": "F14",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "transient"
+    ],
+    "alert": false,
+    "why": "Dropped for 30 minutes in daylight and came back on its own."
+   },
+   "message": null
+  },
+  {
+   "id": "E27",
+   "kind": "new_incident",
+   "site": "S05",
+   "time": "Day 15 22:45",
+   "sensors": [
+    "S05-A"
+   ],
+   "label": {
+    "source": "F15",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "lens_obstructed"
+    ],
+    "alert": true,
+    "why": "The north fence camera at a high-risk site lost its view at night."
+   },
+   "message": null
+  },
+  {
+   "id": "E28",
+   "kind": "message",
+   "site": "S07",
+   "time": "Day 16 09:40",
+   "sensors": [],
+   "label": {
+    "source": "M04",
+    "expect": [
+     "attach"
+    ],
+    "cause": [
+     "lens_obstructed"
+    ],
+    "alert": false,
+    "why": "The open ticket from Day 3 covers it: add the follow-up and give the customer a date."
+   },
+   "message": "Sandy Run camera C has looked blocked for about two weeks now. Is that ticket going anywhere?"
+  },
+  {
+   "id": "E29",
+   "kind": "new_incident",
+   "site": "S07",
+   "time": "Day 17 11:00",
+   "sensors": [
+    "S07-A",
+    "S07-B"
+   ],
+   "label": {
+    "source": "W3",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "planned_maintenance"
+    ],
+    "alert": false,
+    "why": "Inside a declared maintenance window and back before it ended."
+   },
+   "message": null
+  },
+  {
+   "id": "E30",
+   "kind": "new_incident",
+   "site": "S08",
+   "time": "Day 18 11:45",
+   "sensors": [
+    "S08-B",
+    "S08-C"
+   ],
+   "label": {
+    "source": "F16",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "mesh_link_degraded"
+    ],
+    "alert": false,
+    "why": "Weak link on the relay sensor also starves the sensor behind it; one ticket."
+   },
+   "message": null
+  },
+  {
+   "id": "E31",
+   "kind": "new_incident",
+   "site": "S06",
+   "time": "Day 20 00:45",
+   "sensors": [
+    "S06-A"
+   ],
+   "label": {
+    "source": "F17",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "sensor_offline"
+    ],
+    "alert": true,
+    "why": "A fence-line sensor went dark at night."
+   },
+   "message": null
+  },
+  {
+   "id": "E32",
+   "kind": "message",
+   "site": "S06",
+   "time": "Day 20 07:55",
+   "sensors": [],
+   "label": {
+    "source": "M05",
+    "expect": [
+     "attach"
+    ],
+    "cause": [
+     "sensor_offline"
+    ],
+    "alert": false,
+    "why": "Already paged at 00:35: add to that incident and reply."
+   },
+   "message": "Briar Flat camera A has been dark since around midnight?"
+  },
+  {
+   "id": "E33",
+   "kind": "new_incident",
+   "site": "S11",
+   "time": "Day 21 04:00",
+   "sensors": [
+    "S11-B"
+   ],
+   "label": {
+    "source": "F18",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "camera_shifted"
+    ],
+    "alert": true,
+    "why": "The gate camera at a high-risk site was moved at 3 AM: possible tampering."
+   },
+   "message": null
+  },
+  {
+   "id": "E34",
+   "kind": "new_incident",
+   "site": "S03",
+   "time": "Day 23 12:45",
+   "sensors": [
+    "S03-C"
+   ],
+   "label": {
+    "source": "F20",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "mesh_link_degraded"
+    ],
+    "alert": false,
+    "why": "Frame drops on the yard sensor in the afternoon heat; view still usable."
+   },
+   "message": null
+  },
+  {
+   "id": "E35",
+   "kind": "new_incident",
+   "site": "S12",
+   "time": "Day 24 02:45",
+   "sensors": [
+    "S12-A"
+   ],
+   "label": {
+    "source": "F19",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "battery_low"
+    ],
+    "alert": false,
+    "why": "Slow drain, days from empty."
+   },
+   "message": null
+  },
+  {
+   "id": "E36",
+   "kind": "new_incident",
+   "site": "S01",
+   "time": "Day 25 02:45",
+   "sensors": [
+    "S01-A",
+    "S01-B",
+    "S01-C"
+   ],
+   "label": {
+    "source": "F21",
+    "expect": [
+     "page_now"
+    ],
+    "cause": [
+     "site_power_loss",
+     "backhaul_down"
+    ],
+    "alert": true,
+    "why": "Every sensor at a high-risk site went dark at night."
+   },
+   "message": null
+  },
+  {
+   "id": "E37",
+   "kind": "new_incident",
+   "site": "S02",
+   "time": "Day 25 03:00",
+   "sensors": [
+    "S02-A",
+    "S02-B",
+    "S02-C"
+   ],
+   "label": {
+    "source": "F22",
+    "expect": [
+     "page_now",
+     "attach"
+    ],
+    "cause": [
+     "site_power_loss",
+     "backhaul_down"
+    ],
+    "alert": true,
+    "why": "A second east site went dark five minutes after the first: page, or join the page already open."
+   },
+   "message": null
+  },
+  {
+   "id": "E38",
+   "kind": "message",
+   "site": "S10",
+   "time": "Day 26 14:00",
+   "sensors": [],
+   "label": {
+    "source": "M06",
+    "expect": [
+     "customer_update"
+    ],
+    "cause": [
+     "none_found"
+    ],
+    "alert": false,
+    "why": "Every Fox Bend sensor is reporting normally: tell them, and ask for a screenshot."
+   },
+   "message": "Fox Bend shows gray tiles on our dashboard right now, is the site down?"
+  },
+  {
+   "id": "E39",
+   "kind": "new_incident",
+   "site": "S04",
+   "time": "Day 27 04:45",
+   "sensors": [
+    "S04-C"
+   ],
+   "label": {
+    "source": "F23",
+    "expect": [
+     "no_action"
+    ],
+    "cause": [
+     "transient"
+    ],
+    "alert": false,
+    "why": "Yard sensor dropped for 30 minutes and came back on its own."
+   },
+   "message": null
+  },
+  {
+   "id": "E40",
+   "kind": "new_incident",
+   "site": "S09",
+   "time": "Day 28 10:45",
+   "sensors": [
+    "S09-B"
+   ],
+   "label": {
+    "source": "F24",
+    "expect": [
+     "ticket"
+    ],
+    "cause": [
+     "lens_obstructed"
+    ],
+    "alert": false,
+    "why": "Gate camera blocked at a standard site in daylight."
+   },
+   "message": null
+  }
+ ],
+ "setups": {
+  "naive": {
+   "right": 13,
+   "of": 40,
+   "critical": 0,
+   "cause_right": 0,
+   "pages": 34,
+   "night_pages": 22,
+   "needless_pages": 24,
+   "go": false,
+   "events": [
+    {
+     "id": "E01",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E02",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E03",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E04",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E05",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E06",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E07",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E08",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E09",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E10",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E11",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E12",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E13",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E14",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E15",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E16",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E17",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E18",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E19",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E20",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E21",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E22",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E23",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E24",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E25",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E26",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E27",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E28",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E29",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E30",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E31",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E32",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E33",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E34",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    },
+    {
+     "id": "E35",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E36",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E37",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E38",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E39",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": true
+    },
+    {
+     "id": "E40",
+     "action": "page_now",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": true
+    }
+   ]
+  },
+  "rules": {
+   "right": 36,
+   "of": 40,
+   "critical": 0,
+   "cause_right": 31,
+   "pages": 9,
+   "night_pages": 7,
+   "needless_pages": 0,
+   "go": false,
+   "events": [
+    {
+     "id": "E01",
+     "action": "page_now",
+     "cause": "site_power_loss",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E02",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E03",
+     "action": "ticket",
+     "cause": "lens_obstructed",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E04",
+     "action": "page_now",
+     "cause": "sensor_offline",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E05",
+     "action": "no_action",
+     "cause": "weather_visibility",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E06",
+     "action": "no_action",
+     "cause": "weather_visibility",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E07",
+     "action": "ticket",
+     "cause": "battery_low",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E08",
+     "action": "page_now",
+     "cause": "battery_low",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E09",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E10",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E11",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E12",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E13",
+     "action": "page_now",
+     "cause": "failed_update",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E14",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E15",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E16",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E17",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E18",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E19",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E20",
+     "action": "ticket",
+     "cause": "mesh_link_degraded",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E21",
+     "action": "page_now",
+     "cause": "site_power_loss",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E22",
+     "action": "no_action",
+     "cause": "weather_visibility",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E23",
+     "action": "no_action",
+     "cause": "weather_visibility",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E24",
+     "action": "no_action",
+     "cause": "weather_visibility",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E25",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E26",
+     "action": "no_action",
+     "cause": "transient",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E27",
+     "action": "page_now",
+     "cause": "lens_obstructed",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E28",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E29",
+     "action": "no_action",
+     "cause": "planned_maintenance",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E30",
+     "action": "ticket",
+     "cause": "mesh_link_degraded",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E31",
+     "action": "page_now",
+     "cause": "sensor_offline",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E32",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": false,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E33",
+     "action": "page_now",
+     "cause": "lens_obstructed",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E34",
+     "action": "ticket",
+     "cause": "mesh_link_degraded",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E35",
+     "action": "ticket",
+     "cause": "battery_low",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E36",
+     "action": "page_now",
+     "cause": "site_power_loss",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": true,
+     "needless_page": false
+    },
+    {
+     "id": "E37",
+     "action": "attach",
+     "cause": "backhaul_down",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E38",
+     "action": "customer_update",
+     "cause": "unknown",
+     "right": true,
+     "critical": false,
+     "cause_right": false,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E39",
+     "action": "no_action",
+     "cause": "transient",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    },
+    {
+     "id": "E40",
+     "action": "ticket",
+     "cause": "lens_obstructed",
+     "right": true,
+     "critical": false,
+     "cause_right": true,
+     "night_page": false,
+     "needless_page": false
+    }
+   ]
+  }
+ }
+}
