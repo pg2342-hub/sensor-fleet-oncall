@@ -6,13 +6,13 @@
     "action": "page_now",
     "cause": "unknown",
     "severity": "sev1",
-    "reason": "Rule 1: all three sensors at S03 (S03-A, S03-B, S03-C) went offline together at 02:15 and are still offline at 03:00. There is no maintenance window, the weather is clear, nothing is open at the site, and this is a high-risk site at night with both fence-line sensors down.",
-    "page_summary": "S03 Pine Hollow: S03-A, S03-B, S03-C all offline since 02:15, high-risk site, night, fence line unwatched. Cause unknown (power or backhaul?)",
+    "reason": "Rule 1: all three sensors at S03 (S03-A, S03-B, S03-C) went offline together at 02:15 and are still down 45 minutes later. The site is high-risk, it is night, and there is no maintenance window, weather or open item to explain it.",
+    "page_summary": "S03 Pine Hollow: S03-A, S03-B, S03-C all offline since 02:15, high-risk site, fence line unwatched. Cause unknown (power or backhaul?)",
     "first_steps": [
-     "Check the S03 site node: is it reachable, and do its power and backhaul status show anything at or after 02:15?",
-     "Check whether S03 grid power has a utility outage, since the site has no other power source.",
-     "If the node is unreachable, dispatch field_ops to S03 and tell the SOC that the whole site is unwatched.",
-     "Look for any change pushed to S03 around 02:15 (firmware or config)."
+     "Check whether the S03 site node is reachable and its backhaul is up.",
+     "Check grid power status at S03 and confirm whether the site node is powered.",
+     "Tell the customer SOC that the S03 perimeter is unwatched so they can arrange other coverage.",
+     "If the node is unreachable remotely, dispatch field ops to S03."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -21,8 +21,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2862,
-   "output_tokens": 376,
-   "seconds": 4.5,
+   "output_tokens": 336,
+   "seconds": 3.7,
    "key": "738e8505dad57040"
   },
   "E02": {
@@ -30,41 +30,41 @@
     "action": "attach",
     "cause": "unknown",
     "severity": "sev1",
-    "reason": "Rules 9 and 10 apply: the SOC is reporting the same all-sensor outage at S03 (S03-A, S03-B, S03-C offline since Day 2 02:15), and a page for it was already opened at Day 2 03:00. So this message attaches to that page and we reply to the SOC.",
+    "reason": "Rule 9/10: the SOC is reporting S03-A, S03-B and S03-C offline since 02:15, which is already covered by the open page for S03 opened Day 2 03:00, so attach and reply.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
-    "attach_to": "Open page at S03 (Pine Hollow), opened Day 2 03:00, covering S03-A, S03-B and S03-C offline",
-    "customer_reply": "Yes, we detected that all three Pine Hollow cameras went offline at about 2:15. Our on-call engineer was paged at 3:00 and is working on it. We will update you as soon as we know the cause or the cameras come back."
+    "attach_to": "Open page at S03 (Pine Hollow) for S03-A, S03-B, S03-C offline, opened Day 2 03:00",
+    "customer_reply": "Yes, we are on it. Our monitoring detected all three Pine Hollow sensors (S03-A, S03-B, S03-C) going offline from about 02:15, and our on-call engineer was paged at 03:00 and is investigating. We will update you as soon as we know the cause or have the site back online."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3001,
-   "output_tokens": 299,
-   "seconds": 3.2,
-   "key": "b706a0d1dc8bdd0f"
+   "input_tokens": 3023,
+   "output_tokens": 292,
+   "seconds": 4.1,
+   "key": "68d3045528e296a9"
   },
   "E03": {
    "decision": {
     "action": "ticket",
     "cause": "unknown",
     "severity": "sev3",
-    "reason": "Rule 3: S07-C is a yard sensor, not perimeter, with no usable view (sharpness 0.21, scene match 0.46) still happening after 45 minutes. Weather is clear, there is no maintenance window, and no other sensors or sites are affected, so a ticket applies rather than a page.",
+    "reason": "Rule 3: S07-C is a yard sensor, not fence line, with a low view (sharpness 0.21, scene match 0.46) still happening. There is no maintenance, no weather in clear conditions, no recovery and no open item, so it gets a ticket, not a page.",
     "page_summary": null,
     "first_steps": [
-     "Pull the latest S07-C frames and compare them to the reference scene to tell an obstruction from a shift.",
-     "Check S07-C and the relay S07-B mesh stats to rule out a link-related image problem.",
-     "If the lens is obstructed or the camera has moved, schedule a site trip to clean or re-aim S07-C."
+     "Pull a current frame from S07-C to tell an obstruction (dirt, debris, condensation) apart from a shifted mount.",
+     "Check that S07-B (relay for S07-C) is still reporting a normal view and link.",
+     "If the frame shows an obstruction or a moved camera, schedule a field visit to Sandy Run to clean or realign S07-C."
     ],
-    "ticket_title": "S07 Sandy Run: S07-C (transformer yard) view degraded since Day 3 14:00 (sharpness 0.21, scene match 0.46)",
+    "ticket_title": "S07 Sandy Run: S07-C transformer yard view degraded (sharpness 0.21, scene match 0.46) since Day 3 14:00",
     "ticket_owner": "field_ops",
     "attach_to": null,
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2675,
-   "output_tokens": 552,
-   "seconds": 5.6,
+   "output_tokens": 339,
+   "seconds": 4.0,
    "key": "508ced19e6bba77e"
   },
   "E04": {
@@ -72,12 +72,13 @@
     "action": "page_now",
     "cause": "sensor_offline",
     "severity": "sev1",
-    "reason": "Rule 2: fence-line sensor S01-A at high-risk site S01 has been offline for 45 minutes, is still offline at decision time, and it is night. No maintenance window, weather advisory, recovery or open item explains it.",
-    "page_summary": "S01 Elm Ridge: S01-A (north fence line) offline since Day 4 23:30, still down; high-risk site, night. S01-B and S01-C not reported down.",
+    "reason": "Rule 2: fence-line sensor S01-A at high-risk site S01 has been offline for 45 minutes and is still offline at night. There is no maintenance window, weather issue, open item or recovery to explain it.",
+    "page_summary": "S01-A (Elm Ridge, high-risk) fence line north offline since Day 4 23:30, still down at 00:15; S01-B and S01-C up. North perimeter unwatched.",
     "first_steps": [
-     "Check S01-A power and mesh status from the site node; confirm whether S01-B and S01-C are still reporting.",
-     "Try a remote reboot of S01-A.",
-     "If S01-A stays offline, ask the SOC to cover the north fence line and dispatch field ops."
+     "Check S01-A mesh link status and last heartbeat at the S01 site node.",
+     "Confirm S01-B and S01-C are still reporting, which rules out site power or backhaul.",
+     "Try a remote reboot of S01-A and watch for it to rejoin the mesh.",
+     "If it does not recover, tell the SOC the north fence is unwatched and arrange a field visit."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -86,8 +87,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2640,
-   "output_tokens": 304,
-   "seconds": 3.5,
+   "output_tokens": 337,
+   "seconds": 3.7,
    "key": "e2500257e7e59288"
   },
   "E05": {
@@ -95,7 +96,7 @@
     "action": "no_action",
     "cause": "transient",
     "severity": "none",
-    "reason": "Rule 7 (transient): S05-A, S05-B and S05-C had low view and a poor link from Day 5 14:00 and recovered on their own within 45 minutes, and nothing is still happening at decision time. The thunderstorm warning (13:00 to 17:00) is the likely trigger, but rule 6 does not strictly apply because no other site in the region degraded at the same time; S07's symptom dates from Day 3.",
+    "reason": "Rule 7: all three S05 sensors (S05-A, S05-B, S05-C) had poor link and low view from 14:00 and recovered on their own within 45 minutes, with nothing still happening at decision time, so rule 2 does not trigger. A thunderstorm warning was active in the region, but S07's matching symptom dates from Day 3 rather than now, so this is logged as a transient rather than a regional weather event under rule 6.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -104,56 +105,57 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3487,
-   "output_tokens": 586,
-   "seconds": 5.8,
-   "key": "9f401472e320fcab"
+   "input_tokens": 3495,
+   "output_tokens": 541,
+   "seconds": 5.7,
+   "key": "4c4c390d72e699d9"
   },
   "E06": {
    "decision": {
     "action": "ticket",
     "cause": "camera_shifted",
-    "severity": "sev2",
-    "reason": "Rule 2: fence-line sensor S06-B has an unusable view (scene match 0.39, under 0.6) that is still happening, but S06 is a standard-risk site and it is daytime, so this is a ticket plus a customer notice. Rule 6 does not apply: S07's matching symptom began on Day 3, not at the same time as this one. Sharpness is fine (0.85) while scene match is low, which points to the camera being moved, likely by the wind gusts during today's thunderstorm warning.",
+    "severity": "sev3",
+    "reason": "Rule 2: fence-line sensor S06-B has no usable view (scene match 0.39, under 0.6) and it is still happening, but S06 is a standard-risk site and it is daytime, so this is a ticket plus a customer notice. Rule 6 does not apply: no other central site degraded at the same time (S07's symptom dates from Day 3 14:00), and sharpness 0.85 suggests the camera was knocked off aim, likely by the storm gusts, rather than poor visibility.",
     "page_summary": null,
     "first_steps": [
-     "Pull a current frame from S06-B and compare it with the reference view to confirm the camera has shifted away from the main gate.",
-     "Schedule a field visit to re-aim and re-secure the S06-B mount; check the bracket for wind damage.",
-     "Sunset is at 17:30. If S06-B is still off-view after dark, rule 2 calls for a page, so re-check it before then.",
-     "Check whether S07's ongoing symptom (since Day 3 14:00) shares a cause such as mount type or exposure."
+     "Pull current and baseline S06-B frames and compare the framing to confirm a shifted aim versus an obstruction.",
+     "Check whether S06-B can be re-aimed remotely; if not, schedule a field trip to re-aim and tighten the mount.",
+     "Note that sunset is 17:30: if this is still open after dark, rule 2 calls for a page, so re-check before then.",
+     "Check whether this is related to the open S07 scene-match issue from Day 3 14:00."
     ],
-    "ticket_title": "S06 Briar Flat: fence-line S06-B (main gate) view shifted, scene match 0.39 since Day 5 15:15",
+    "ticket_title": "S06-B (main gate fence line) scene match 0.39 since Day 5 15:15, likely camera shifted during storm gusts",
     "ticket_owner": "field_ops",
     "attach_to": null,
-    "customer_reply": "Since about 15:15 today, the fence-line camera at the Briar Flat main gate (S06-B) is no longer showing its normal view. The image is sharp, but it appears to be pointed away from the gate, possibly moved by this afternoon's high winds. We have opened a ticket for our field team to re-aim it; until then, please treat main gate coverage at this site as reduced."
+    "customer_reply": "The main gate fence-line camera at Briar Flat (S06-B) has not matched its normal view since about 15:15 today. Image sharpness is fine, so we believe the camera was pushed off its aim, possibly by today's storm winds. We have opened a ticket to re-aim it and will update you when it is fixed; until then the main gate view may not show its usual area."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2743,
-   "output_tokens": 882,
-   "seconds": 9.6,
-   "key": "20fc526d324cd01e"
+   "input_tokens": 2751,
+   "output_tokens": 821,
+   "seconds": 8.9,
+   "key": "146ce333947266e0"
   },
   "E07": {
    "decision": {
     "action": "ticket",
     "cause": "battery_low",
     "severity": "sev3",
-    "reason": "Rule 4: S10-B (fence line, standard-risk solar site) is at 29.8% and dropping 0.49%/h, so it empties around Day 10 03:56, well after next sunrise (Day 8 06:45). No page is needed, so this is a ticket.",
+    "reason": "Rule 4: S10-B battery at 29.8% falling 0.49%/h empties Day 10 03:56, well after sunrise of the next morning (Day 8 06:45), and S10 is a standard-risk site, so no page. Overcast all day explains the slow solar charging.",
     "page_summary": null,
     "first_steps": [
-     "Check S10-B solar charging and panel output given overcast weather all day",
-     "Watch the S10-B battery trend over the next day; escalate if the drain rate rises or it would empty before a sunrise",
-     "Plan battery/panel inspection at S10 on next site trip, noting S10-C relays via S10-B"
+     "Check S10 solar charge input and panel output history for Day 7; confirm overcast is the only cause of low charging.",
+     "Watch S10-B battery trend overnight; escalate if the drain rate rises enough to empty it before sunrise.",
+     "Plan a site trip to inspect or replace the S10-B battery or solar panel before Day 10 03:56 if charging does not recover.",
+     "Note S10-C relays through S10-B, so losing S10-B would also cut S10-C."
     ],
-    "ticket_title": "S10 Fox Bend: S10-B (main gate fence line) battery low, 29.8% draining -0.49%/h, empty est. Day 10 03:56",
+    "ticket_title": "S10 Fox Bend: S10-B (main gate fence line) battery low at 29.8%, ~61 h to empty at current rate",
     "ticket_owner": "field_ops",
     "attach_to": null,
-    "customer_reply": null
+    "customer_reply": "Fox Bend main gate sensor S10-B is running on low battery (about 30%) after a day of overcast weather, but it is still online and watching the gate. At the current rate it has well over two days of power, and we have opened a ticket for our field team to follow up. We will let you know if anything changes."
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2738,
-   "output_tokens": 325,
-   "seconds": 4.5,
+   "output_tokens": 467,
+   "seconds": 5.4,
    "key": "6a373e53d5fa69dd"
   },
   "E08": {
@@ -161,13 +163,13 @@
     "action": "page_now",
     "cause": "battery_low",
     "severity": "sev2",
-    "reason": "Rule 4: S11-A is a fence-line sensor at a high-risk site. At -6.0%/h its battery (28%) empties around Day 8 19:55, well before the next sunrise at 06:45.",
-    "page_summary": "S11-A (Hawk Hill, high-risk, fence north): battery 28%, -6%/h, empty ~Day 8 19:55 before sunrise; north fence goes dark tonight",
+    "reason": "Rule 4: fence-line sensor S11-A at high-risk site S11 is at 28% and falling 6%/h, so it empties around Day 8 19:55, after sunset 17:30 and well before sunrise 06:45. That would leave the north fence unwatched overnight.",
+    "page_summary": "S11-A (Hawk Hill, high-risk) battery 28%, -6%/h, empty ~19:55 tonight; north fence goes dark overnight. Solar site.",
     "first_steps": [
-     "Check S11-A solar charge data and panel output for the last 6h to see why it is draining on a clear day",
-     "Reduce S11-A load remotely if possible to stretch runtime past sunset",
-     "Arrange a site trip or battery swap at S11 before about 19:55",
-     "Compare with S10, which has had the same battery_low symptom since Day 7 14:15, for a common cause"
+     "Check S11 solar charging and power telemetry. The battery is draining 6%/h in daylight, which points to charging not working.",
+     "Compare with S10 in the west region, which has shown the same battery symptom since Day 7 14:15, to see whether there is a shared cause.",
+     "Arrange a battery swap or field visit to S11-A before about 19:55, or cut S11-A power draw to stretch the runtime.",
+     "Warn the SOC that the S11 north fence line may lose coverage tonight if this is not fixed."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -175,17 +177,17 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2756,
-   "output_tokens": 455,
-   "seconds": 5.1,
-   "key": "865b4960435b0442"
+   "input_tokens": 2764,
+   "output_tokens": 604,
+   "seconds": 7.2,
+   "key": "083c4e654b848143"
   },
   "E09": {
    "decision": {
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5 applies, and it takes precedence over rule 1. S01-A, S01-B and S01-C all went offline at Day 9 01:00, inside declared window W1 (Firmware 4.2 wave 1 east, 01:00-01:45), and none are still offline at decision time. The scheduled check 30 minutes after the window ends will catch any sensor that has not stayed up.",
+    "reason": "Rule 5: S01-A, S01-B and S01-C all went offline at Day 9 01:00, inside the declared window W1 (Firmware 4.2 wave 1, east, 01:00-01:45), and none is still offline at decision time. The separate post-window check 30 minutes after W1 ends will catch any sensor that has not recovered.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -194,17 +196,17 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3010,
-   "output_tokens": 347,
-   "seconds": 3.9,
-   "key": "6fe92ac021d08673"
+   "input_tokens": 3018,
+   "output_tokens": 342,
+   "seconds": 3.7,
+   "key": "18822ad12b962c45"
   },
   "E10": {
    "decision": {
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5: S02-A, S02-B and S02-C at S02 all went offline inside maintenance window W1 (Firmware 4.2 wave 1, Day 9 01:00-01:45). S02-A and S02-B are back; S02-C is still offline, but the window only just ended, so this is logged and the post-window check 30 minutes after it ended decides whether S02-C is a failed update.",
+    "reason": "Rule 5: S02-A, S02-B and S02-C all went offline inside maintenance window W1 (Firmware 4.2 rollout, Day 9 01:00-01:45). S02-A and S02-B are back, and S02-C is still offline, but the window only just ended. The separate check 30 minutes after the window ends will decide whether S02-C is a failed update.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -214,8 +216,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2973,
-   "output_tokens": 379,
-   "seconds": 4.3,
+   "output_tokens": 343,
+   "seconds": 3.4,
    "key": "a38a0ec3b2def19c"
   },
   "E11": {
@@ -223,7 +225,7 @@
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5: S04-A, S04-B and S04-C went offline between 01:00 and 01:15, inside maintenance window W1 (Firmware 4.2 wave 1, 01:00-01:45). None are still offline at decision time. The separate check 30 minutes after the window ends will catch any sensor that has not recovered.",
+    "reason": "Rule 5: S04-A, S04-B and S04-C went offline between 01:00 and 01:15, inside maintenance window W1 (01:00-01:45, firmware 4.2 rollout wave 1, east). None are still offline at decision time. The scheduled check 30 minutes after W1 ends will catch any sensor that has not come back.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -232,17 +234,17 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3010,
-   "output_tokens": 332,
-   "seconds": 3.5,
-   "key": "df8886e71b5323a9"
+   "input_tokens": 3018,
+   "output_tokens": 346,
+   "seconds": 4.3,
+   "key": "ff081108b7ce92e3"
   },
   "E12": {
    "decision": {
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5: S03-A, S03-B and S03-C went offline at Day 9 01:15, inside planned window W1 (firmware 4.2 rollout, wave 1 east, 01:00-01:45), and all three are back online at decision time. S02 shows the same timing, which is consistent with the rollout and not a fault.",
+    "reason": "Rule 5: S03-A, S03-B and S03-C went offline at Day 9 01:15, inside maintenance window W1 (Firmware 4.2 wave 1 east, 01:00-01:45). All three are no longer offline at decision time, so this is logged only. S02 in the same region shows the same symptom from the same rollout start, and the separate post-window check still runs.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -251,23 +253,23 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3010,
-   "output_tokens": 342,
-   "seconds": 3.4,
-   "key": "c7d88c9db288d53d"
+   "input_tokens": 3018,
+   "output_tokens": 373,
+   "seconds": 4.3,
+   "key": "59f0b200c54957f2"
   },
   "E13": {
    "decision": {
     "action": "page_now",
     "cause": "failed_update",
     "severity": "sev2",
-    "reason": "Rule 5: S02-C went offline at 01:15 inside maintenance window W1 (Firmware 4.2, wave 1) and is still offline at the check 30 minutes after the window ended at 01:45. That makes it a failed update, and it is paged now because wave 2 is scheduled for Day 10 01:00 and could repeat the failure.",
-    "page_summary": "S02 S02-C (yard, mesh via S02-B) offline since 01:15 after FW 4.2 wave 1 (W1); still down 30 min after window. Wave 2 Day 10 01:00 at risk.",
+    "reason": "Rule 5: S02-C went offline at 01:15 inside maintenance window W1 (Firmware 4.2, wave 1) and is still offline at the 02:15 check, 30 minutes after the window ended at 01:45. That makes it a failed update, and wave 2 is scheduled for Day 10 01:00 and could repeat it.",
+    "page_summary": "S02 S02-C offline since 01:15, still down 30 min after FW 4.2 window W1 ended; failed update, wave 2 Day 10 01:00 at risk",
     "first_steps": [
-     "Check S02-C's update status and firmware version from the management console; confirm S02-B (its mesh relay) is online and passing traffic.",
-     "Try a remote reboot or rollback of S02-C to the previous firmware.",
-     "Hold or flag FW 4.2 wave 2 (Day 10 01:00) until the cause of the S02-C failure is understood.",
-     "If S02-C cannot be recovered remotely, schedule a site trip to S02 Cane Creek."
+     "Check S02-B mesh link and whether S02-C is reachable through it; try a remote reboot of S02-C.",
+     "Confirm which firmware version S02-C reports, if any, and pull its update logs from W1.",
+     "Flag the Firmware 4.2 failure to firmware so they can decide whether to hold wave 2 (Day 10 01:00).",
+     "If S02-C stays unreachable, plan a site trip to S02 for a rollback or reflash."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -276,8 +278,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2764,
-   "output_tokens": 419,
-   "seconds": 4.1,
+   "output_tokens": 398,
+   "seconds": 4.9,
    "key": "c8750add938548ad"
   },
   "E14": {
@@ -285,26 +287,26 @@
     "action": "customer_update",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 9 with rule 5: the SOC reports S08 cameras flickering offline during the active planned maintenance window W2 (Firmware 4.2 rollout, wave 2, Day 10 01:00\u201301:45). Telemetry shows no current symptoms at S08, so nothing needs work on our side now.",
+    "reason": "Rule 9 and rule 5: the SOC is asking about S08 during declared maintenance window W2 (firmware 4.2 rollout, wave 2, Day 10 01:00\u201301:45), which is active now. Telemetry shows no symptoms at the site and no open items, so we reply to the SOC.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
     "attach_to": null,
-    "customer_reply": "Thanks for flagging this. Laurel Fork (S08) is in a planned firmware update window scheduled for Day 10 01:00\u201301:45, and sensors briefly dropping offline while they restart is expected during this work. No action is needed from you; we run a check after the window ends and will follow up if any sensor at the site has not come back."
+    "customer_reply": "Laurel Fork (S08) is in a planned firmware update window that runs from 01:00 to 01:45. Cameras briefly dropping offline while they restart is expected during this work, and you don't need to do anything. We check every sensor after the window closes and will follow up with you if any of them have not come back."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2647,
-   "output_tokens": 412,
-   "seconds": 4.5,
-   "key": "6595cb4ec549a9f5"
+   "input_tokens": 2669,
+   "output_tokens": 282,
+   "seconds": 4.1,
+   "key": "ba40949fb5d643be"
   },
   "E15": {
    "decision": {
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5 (before rule 1): S07-A, S07-B and S07-C all went offline at Day 10 01:00, inside maintenance window W2 (Firmware 4.2 rollout, wave 2, 01:00-01:45). None is still offline at decision time. The post-window check 30 minutes after W2 ends will confirm the recovery.",
+    "reason": "Rule 5: S07-A, S07-B and S07-C all went offline at Day 10 01:00, inside declared window W2 (firmware 4.2 rollout wave 2, 01:00-01:45), and none is still offline at decision time. The post-window check 30 minutes after W2 ends will catch any sensor that failed to come back.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -314,8 +316,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 3026,
-   "output_tokens": 319,
-   "seconds": 3.1,
+   "output_tokens": 289,
+   "seconds": 3.8,
    "key": "afef7190431ff3d9"
   },
   "E16": {
@@ -323,7 +325,7 @@
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5: S08-A, S08-B and S08-C all went offline between 01:00 and 01:15, inside declared maintenance window W2 (Firmware 4.2 rollout, wave 2, 01:00\u201301:45). All three are no longer offline at decision time. Rule 5 takes precedence over rules 1 and 2. The separate check 30 minutes after the window ends will catch any sensor that drops again.",
+    "reason": "Rule 5: S08-A, S08-B and S08-C went offline at 01:00\u201301:15, inside maintenance window W2 (Firmware 4.2 rollout, wave 2, 01:00\u201301:45). None is still offline at decision, so this is logged only. The separate check 30 minutes after the window ends will confirm all three stay up.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -333,8 +335,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2945,
-   "output_tokens": 320,
-   "seconds": 4.4,
+   "output_tokens": 287,
+   "seconds": 4.3,
    "key": "dc2746408febc8a1"
   },
   "E17": {
@@ -342,7 +344,7 @@
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5 takes precedence over rule 1: all three S09 sensors went offline at 01:00, the start of maintenance window W2 (firmware 4.2 rollout, wave 2), and none is still offline at decision time. Log only; the post-window check 30 minutes after W2 ended will catch any sensor that failed the update.",
+    "reason": "Rule 5: S09-A, S09-B and S09-C all went offline at Day 10 01:00, inside declared window W2 (Firmware 4.2 rollout, wave 2, 01:00\u201301:45). They are no longer offline at decision time. The post-window check will catch any sensor that does not stay up.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -352,8 +354,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2944,
-   "output_tokens": 193,
-   "seconds": 2.1,
+   "output_tokens": 282,
+   "seconds": 2.8,
    "key": "6664778622368b25"
   },
   "E18": {
@@ -361,7 +363,7 @@
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5 (planned maintenance): S10-A, S10-B and S10-C went offline at 01:15, inside declared window W2 (firmware 4.2 rollout, 01:00-01:45), and none are still offline at decision time. The separate post-window check will catch any sensor that fails to stay up.",
+    "reason": "Rule 5: S10-A, S10-B and S10-C went offline at Day 10 01:15, inside declared window W2 (Firmware 4.2 rollout, wave 2, 01:00\u201301:45). None is still offline at decision time, so this is planned work, not a site outage. The post-window check will confirm.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -371,27 +373,27 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2944,
-   "output_tokens": 274,
-   "seconds": 3.3,
+   "output_tokens": 266,
+   "seconds": 3.4,
    "key": "a9b6a46d0e041446"
   },
   "E19": {
    "decision": {
-    "action": "no_action",
-    "cause": "planned_maintenance",
-    "severity": "none",
-    "reason": "Rule 5: the S07-C view_low (sharpness 0.23, scene match 0.44) started at Day 10 01:30, inside maintenance window W2 (Firmware 4.2 wave 2, 01:00-01:45), so it is no_action now; the post-window check covers follow-up. S07-C is a yard sensor, all other S07 sensors are up, and the weather is clear, so no fence line or whole site is unwatched.",
+    "action": "attach",
+    "cause": "unknown",
+    "severity": "sev3",
+    "reason": "Rule 10: S07-C (transformer yard, not fence line) shows low view (sharpness 0.23, scene match 0.44), and the Day 3 14:45 ticket for S07-C 'view low' is still open, so this is the same problem. The symptom started at 01:30, inside firmware window W2 (01:00-01:45), and the sensor is online, so there is no fence-line or whole-site gap and nothing to page.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
-    "attach_to": null,
+    "attach_to": "Open ticket at S07 for S07-C 'view low', opened Day 3 14:45",
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2839,
-   "output_tokens": 905,
-   "seconds": 9.6,
+   "output_tokens": 1024,
+   "seconds": 10.5,
    "key": "52c31df3ab5efea8"
   },
   "E20": {
@@ -399,23 +401,22 @@
     "action": "ticket",
     "cause": "mesh_link_degraded",
     "severity": "sev3",
-    "reason": "Rule 8: S04-B (relay) and S04-C (behind it via S04-B) show poor links since 10:00 (S04-B SNR 5.08 dB, frame drop up to ~32%) with no reported loss of view, at a standard-risk site in daytime. Relay and downstream sensor are one ticket.",
+    "reason": "Rule 8: S04-B (relay) and S04-C (behind it via S04-B) show poor radio link since 10:00 (SNR down to 5.08 dB on S04-B, frame drops up to 31.88%). Neither sensor is offline and no loss of view is reported. Relay and downstream sensor problems are one ticket, and nothing is open at S04.",
     "page_summary": null,
     "first_steps": [
-     "Check S04-B mesh link to the site node: SNR trend, interference, antenna alignment.",
-     "Confirm S04-B and S04-C video is still usable despite frame drops.",
-     "Treat S04-C's frame drops as downstream of S04-B unless they persist once S04-B is fixed.",
-     "Escalate to page if S04-B goes offline or its view becomes unusable."
+     "Check S04-B mesh link to the site node (SNR 5.08 dB, 31.88% frame drop); S04-C's drops likely follow from relaying through S04-B.",
+     "Confirm S04-B and S04-C views stay usable while the link is degraded; escalate under rule 2 if S04-B goes offline or loses its view.",
+     "Inspect S04-B antenna alignment and line of sight on the next site trip, and check for new obstructions or interference."
     ],
-    "ticket_title": "S04 Mill Branch: poor mesh link on relay S04-B (main gate) affecting S04-C (yard)",
+    "ticket_title": "S04 Mill Branch: poor mesh link on S04-B (relay) and S04-C behind it since Day 11 10:00",
     "ticket_owner": "rf",
     "attach_to": null,
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2831,
-   "output_tokens": 524,
-   "seconds": 6.0,
+   "output_tokens": 534,
+   "seconds": 6.1,
    "key": "9300934041f9e242"
   },
   "E21": {
@@ -423,13 +424,13 @@
     "action": "page_now",
     "cause": "unknown",
     "severity": "sev1",
-    "reason": "Rule 1: every sensor at S09 (S09-A, S09-B, S09-C) has been offline together since 13:00 and is still down after 45 minutes, so the whole site is unwatched. There is no maintenance window, the weather is clear, no other site shows the same symptom, and nothing is open to attach to.",
-    "page_summary": "S09 Stone Gap: S09-A, S09-B, S09-C all offline since 13:00 (45 min). Whole site unwatched, fence line included. Cause unknown: power or backhaul?",
+    "reason": "Rule 1: all three sensors at S09 (S09-A, S09-B, S09-C) went offline together at 13:00 and are still offline after 45 minutes, so the whole site is unwatched. There is no maintenance window, no weather advisory and no open item to explain it, so a daytime standard-risk site still gets a page.",
+    "page_summary": "S09-A, S09-B, S09-C all offline since 13:00 at S09 Stone Gap; whole site unwatched, cause unknown (power or backhaul?)",
     "first_steps": [
-     "Check whether the S09 site node and its uplink are reachable, to tell site power loss from backhaul loss.",
-     "Check grid power status at S09 with the customer or utility contact, since the site runs on grid power only.",
-     "Try a remote restart of the S09 site node if it can be reached, then confirm S09-A and S09-B come back first.",
-     "If nothing can be reached remotely, send field ops to S09 and tell the SOC the perimeter is unwatched."
+     "Check whether the S09 site node and its backhaul are reachable, and look at the node's last heartbeat around 13:00.",
+     "Check grid power status at S09 with the customer or utility, since the site has no other power source.",
+     "If the node is up but the sensors are not, check the wireless mesh from the node to S09-A and S09-B. S09-C relays through S09-B.",
+     "Ask the SOC to cover S09 another way, and plan a field visit if remote recovery fails."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -438,8 +439,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2862,
-   "output_tokens": 578,
-   "seconds": 6.2,
+   "output_tokens": 392,
+   "seconds": 4.7,
    "key": "d41eabc058e98640"
   },
   "E22": {
@@ -447,7 +448,7 @@
     "action": "no_action",
     "cause": "weather_visibility",
     "severity": "none",
-    "reason": "Rule 6 (which takes precedence over rule 2) applies. S01-A, S01-B and S01-C all lost sharpness (0.31-0.32) at 04:30, during the 04:00-10:00 dense fog advisory, and S02 and S03 degraded at the same time. All sensors are online and scene match stays above 0.6, so this is fog, not a fault.",
+    "reason": "Rule 6 (which takes precedence over rule 2): S01-A, S01-B and S01-C all dropped to low sharpness (0.31 to 0.32) at 04:30, inside the east region's dense fog advisory (04:00 to 10:00). East sites S02 and S03 degraded at the same time, so this is weather, not a fault.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -456,17 +457,17 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3091,
-   "output_tokens": 406,
-   "seconds": 4.0,
-   "key": "64089dfede6bcad3"
+   "input_tokens": 3115,
+   "output_tokens": 308,
+   "seconds": 2.8,
+   "key": "5125f8a84dfbdcd6"
   },
   "E23": {
    "decision": {
     "action": "no_action",
     "cause": "weather_visibility",
     "severity": "none",
-    "reason": "Rule 6 (weather), which takes precedence over rule 2: a dense fog advisory runs 04:00 to 10:00, and all three S02 sensors lost sharpness together at 04:30. S01 and S03 degraded at the same moment, which points to fog rather than a fault. S07's symptom dates from Day 10 and is unrelated.",
+    "reason": "Rule 6 applies: S02-A, S02-B and S02-C all lost sharpness (about 0.30) at 04:30, inside the dense fog advisory for the east region (04:00 to 10:00). Sites S01 and S03 in the same region degraded at the same time. Weather takes precedence over rule 2, so this is no_action.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -475,17 +476,17 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3091,
-   "output_tokens": 399,
-   "seconds": 4.2,
-   "key": "7236de1f5d72efaf"
+   "input_tokens": 3115,
+   "output_tokens": 195,
+   "seconds": 2.8,
+   "key": "95ef7aebbe28e0c4"
   },
   "E24": {
    "decision": {
     "action": "no_action",
     "cause": "weather_visibility",
     "severity": "none",
-    "reason": "Rule 6 (which takes precedence over rule 2): all three S03 sensors lost sharpness at 04:30, inside the dense fog advisory (04:00 to 10:00), and S01 and S02 degraded at the same time. Scene match stays at or above 0.63 on every sensor, which fits fog rather than a moved or blocked camera. S07's symptom started on Day 10, so it is a separate matter and not part of this.",
+    "reason": "Rule 6 (weather) applies before rule 2: all three S03 sensors lost sharpness (0.30\u20130.35) at 04:30 while their scene match held (0.63\u20130.65). East-region sites S01 and S02 degraded at the same time, during the dense fog advisory (04:00 to 10:00). The S07 issue is in the central region and dates from Day 10, so it is unrelated.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -494,36 +495,36 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3091,
-   "output_tokens": 485,
-   "seconds": 5.5,
-   "key": "d2b71fa7bcb687f2"
+   "input_tokens": 3115,
+   "output_tokens": 325,
+   "seconds": 3.2,
+   "key": "016857a3c6d458cf"
   },
   "E25": {
    "decision": {
     "action": "customer_update",
     "cause": "weather_visibility",
     "severity": "none",
-    "reason": "Rules 6 and 9: all three S02 sensors lost sharpness together (0.30-0.31) from 04:30, inside the dense fog advisory (04:00-10:00). Scene match stays at 0.63-0.65, so the cameras have not moved, which fits fog rather than a fault. The event lists no other sites, so the regional spread could not be confirmed, but the identical simultaneous drop across the whole site points to fog.",
+    "reason": "Rules 6 and 9: S02 and east-region sites S01 and S03 all lost sharpness at 04:30, inside the dense fog advisory (04:00 to 10:00). Scene match stays above 0.6 on all three sensors, so this is weather, not a fault, and the SOC gets an update.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
     "attach_to": null,
-    "customer_reply": "We checked Cane Creek: all three cameras (S02-A, S02-B, S02-C) went hazy together at 04:30, during the dense fog advisory for the region. The cameras are still pointed correctly, so this looks like fog, not an equipment fault. Visibility on the fence line is reduced while the fog lasts, so please use other measures if you need perimeter coverage. If the images stay hazy after the fog clears, we will treat it as a fault and investigate."
+    "customer_reply": "We checked Cane Creek (S02). All three cameras are online and still match their normal scenes; only sharpness has dropped since about 04:30. The same thing is happening at other east-region sites under today's dense fog advisory (04:00 to 10:00), so this is fog, not a camera fault, and we expect the views to clear as the fog lifts."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 3019,
-   "output_tokens": 920,
-   "seconds": 9.2,
-   "key": "25ed5c92a1321d1a"
+   "input_tokens": 3170,
+   "output_tokens": 296,
+   "seconds": 3.9,
+   "key": "a9ceb2165f79b915"
   },
   "E26": {
    "decision": {
     "action": "no_action",
     "cause": "transient",
     "severity": "none",
-    "reason": "Rule 7 (transient): fence-line sensor S12-B at standard-risk site S12 went offline at 15:00 but is no longer offline at decision time after about 30 minutes, under the 45-minute limit. Nothing else is reported wrong, including S12-C, which relays through S12-B, so this is logged only.",
+    "reason": "Rule 7: S12-B (fence line, main gate) at S12 was offline for about 30 minutes from 15:00 and recovered on its own; it is no longer happening at decision time and nothing else is wrong at the site. Logged only.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -533,21 +534,22 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2641,
-   "output_tokens": 297,
-   "seconds": 3.6,
+   "output_tokens": 255,
+   "seconds": 2.8,
    "key": "c2f47b0d025c33e3"
   },
   "E27": {
    "decision": {
     "action": "page_now",
     "cause": "unknown",
-    "severity": "sev1",
-    "reason": "Rule 2: fence-line sensor S05-A at high-risk site S05 has had no usable view since 22:00 (sharpness 0.23 < 0.5, scene match 0.48 < 0.6) and it is still happening at night. Weather is clear, no maintenance window and no open item, and S07's symptom dates from Day 10, so this is not a regional weather event.",
-    "page_summary": "S05-A (Red Oak, high-risk) north fence-line view unusable since 22:00: sharpness 0.23, scene match 0.48. Night, clear weather, cause unknown.",
+    "severity": "sev2",
+    "reason": "Rule 2: S05-A is a fence-line sensor at high-risk site S05, at night. It has no usable view (sharpness 0.23 < 0.5, scene match 0.48 < 0.6) and the problem is still happening. Clear weather, no maintenance window and no open item, so rules 5, 6, 7 and 10 do not apply.",
+    "page_summary": "S05-A (Red Oak, high-risk): north fence view unusable since 22:00, sharpness 0.23, scene match 0.48, still ongoing at night",
     "first_steps": [
-     "Pull a live frame from S05-A and compare it with the reference scene to tell an obstructed or dirty lens from a shifted camera.",
-     "Check whether S05-B's main-gate view still covers any of the north fence line.",
-     "If the view is blocked or the camera has shifted, dispatch field ops to S05 and ask the SOC to cover the north fence by other means."
+     "Pull a live frame from S05-A to see whether the lens is blocked or the camera has moved.",
+     "Check S05-A health and mesh link to the site node to rule out a sensor or stream fault.",
+     "Ask the SOC to cover the S05 north fence by other means until the view is restored.",
+     "Arrange a field visit to S05 if a remote fix is not possible."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -555,36 +557,36 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2711,
-   "output_tokens": 621,
-   "seconds": 6.4,
-   "key": "8cbea560901afa3d"
+   "input_tokens": 2719,
+   "output_tokens": 654,
+   "seconds": 6.9,
+   "key": "855d126096b6cac2"
   },
   "E28": {
    "decision": {
     "action": "attach",
-    "cause": "lens_obstructed",
+    "cause": "unknown",
     "severity": "sev3",
-    "reason": "Rule 9/10: the SOC is asking about S07-C's blocked view, and a ticket for S07-C 'view low' is already open at S07, so this attaches to it instead of opening a new item. S07-C is a yard sensor (rule 3), so it does not leave the fence line unwatched; low sharpness of 0.19 and scene match of 0.42 since Day 10 01:30 fit an obstruction.",
+    "reason": "Rule 9/10: the SOC is asking about S07-C's low view, which the open ticket at S07 (opened Day 3 14:45, S07-C view low) already covers. S07-C is a yard sensor (rule 3), so this is not a perimeter gap; its view is still low (sharpness 0.19, scene match 0.42) since Day 10 01:30.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
     "attach_to": "Open ticket at S07 for S07-C 'view low', opened Day 3 14:45",
-    "customer_reply": "Thanks for the nudge. The S07-C transformer yard view problem at Sandy Run is still on our open ticket, and we have added your message and the latest readings to it. The view has been degraded since Day 10. The fence-line sensors S07-A and S07-B are not affected, and we will update you when a fix is scheduled."
+    "customer_reply": "Thanks for flagging this. The yard camera S07-C at Sandy Run still has an open ticket, and its view is still degraded. We have added your report to that ticket so the team sees it has been ongoing for a long time. The fence-line cameras at Sandy Run are not affected by this ticket."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2882,
-   "output_tokens": 582,
-   "seconds": 6.0,
-   "key": "62d3e0749865706f"
+   "input_tokens": 2949,
+   "output_tokens": 636,
+   "seconds": 7.4,
+   "key": "edbd9d5e693506d0"
   },
   "E29": {
    "decision": {
     "action": "no_action",
     "cause": "planned_maintenance",
     "severity": "none",
-    "reason": "Rule 5: S07-A and S07-B went offline at 10:15, inside declared window W3 (10:00-11:00), which included power-cycling the site node, and both are back online at decision time. The post-window check will confirm recovery.",
+    "reason": "Rule 5: S07-A and S07-B went offline at 10:15, inside declared window W3 (10:00-11:00), which included a power-cycle of the S07 site node. Both are no longer offline at decision time, so this is logged only; the post-window check still runs.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -594,8 +596,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2841,
-   "output_tokens": 260,
-   "seconds": 2.6,
+   "output_tokens": 247,
+   "seconds": 2.2,
    "key": "0abc2e6d3ac606ad"
   },
   "E30": {
@@ -603,23 +605,23 @@
     "action": "ticket",
     "cause": "mesh_link_degraded",
     "severity": "sev3",
-    "reason": "Rule 8: S08-B (relay, fence line main gate) has a poor radio link (SNR as low as 5.18 dB, up to 33.29% frame drop) and S08-C, which links via S08-B, shows the same symptom starting at the same time. There is no report of lost view, so this is one ticket for the relay and the sensor behind it. It is daytime at a standard-risk site with clear weather and no maintenance window.",
+    "reason": "Rule 8: S08-B (relay) and S08-C (behind it) both show poor link since 11:00 (S08-B SNR down to 5.18 dB, frame drops up to 33%; S08-C drops up to 29%). Neither sensor is offline and no unusable view is reported, so this is one radio ticket. Daytime, standard-risk site, clear weather, no maintenance window.",
     "page_summary": null,
     "first_steps": [
-     "Check the S08-B mesh link to the site node: SNR trend since Day 18 11:00, interference and antenna alignment.",
-     "Confirm that S08-C's frame drops (high SNR of 20.89 dB) clear once the S08-B relay link improves.",
-     "Verify that the S08-B main gate view stays usable while frames are dropping. Escalate under rule 2 if it degrades or goes offline, especially before sunset at 17:30.",
-     "Plan a site visit to S08 if the link cannot be fixed remotely."
+     "Check S08-B mesh link to the site node: SNR as low as 5.18 dB, frame drops up to 33.29% since 11:00.",
+     "Confirm S08-B and S08-C images are still usable; escalate under rule 2 if S08-B's view degrades or it goes offline.",
+     "Treat S08-C's frame drops (up to 28.82%, SNR 20.89 dB) as downstream of S08-B, since it relays via S08-B.",
+     "Inspect S08-B antenna alignment, obstructions or interference on the next site trip if the link does not recover."
     ],
-    "ticket_title": "S08 Laurel Fork: poor mesh link on S08-B (relay) and S08-C since Day 18 11:00",
+    "ticket_title": "S08 Laurel Fork: degraded mesh link on S08-B (relay) affecting S08-C",
     "ticket_owner": "rf",
     "attach_to": null,
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2832,
-   "output_tokens": 597,
-   "seconds": 5.8,
+   "output_tokens": 599,
+   "seconds": 5.5,
    "key": "076d7b873046e773"
   },
   "E31": {
@@ -627,13 +629,12 @@
     "action": "page_now",
     "cause": "sensor_offline",
     "severity": "sev2",
-    "reason": "Rule 2: fence-line sensor S06-A has been offline for 45 minutes and is still offline at decision time, and it is night (00:45), so it pages even though S06 is a standard-risk site. No maintenance window, clear weather, no recovery and no open item, so rules 5, 6, 7 and 10 do not apply.",
-    "page_summary": "S06-A (Briar Flat, north fence line) offline since 00:00, still down; night, north perimeter unwatched. S06-B/S06-C not reported down.",
+    "reason": "Rule 2: fence-line sensor S06-A has been offline for 45 minutes and is still down at decision time. It is night (00:45), so a page is required even though S06 is standard-risk; there is no maintenance window, weather event, recovery or open item that explains it.",
+    "page_summary": "S06-A (Briar Flat, north fence) offline since 00:00, still down at 00:45, night. North perimeter unwatched. S06-B/S06-C not reported down.",
     "first_steps": [
-     "Confirm S06-B and S06-C are still reporting so you know the outage is limited to S06-A.",
-     "Check S06-A's wireless mesh link to the site node and the node's view of S06-A.",
-     "Try a remote reboot of S06-A; if it does not return, dispatch field ops.",
-     "Ask the SOC to cover the north fence line by other means until S06-A is back."
+     "Check S06-A's last heartbeat and its mesh link status to the site node in telemetry.",
+     "Confirm S06-B and S06-C are still online and that the site node is reachable, to rule out a wider site problem.",
+     "Try a remote reboot of S06-A; if it does not return, arrange a field visit and tell the SOC the north fence is unwatched."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -642,8 +643,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2640,
-   "output_tokens": 365,
-   "seconds": 4.2,
+   "output_tokens": 342,
+   "seconds": 3.7,
    "key": "c812ffc2f80ca33a"
   },
   "E32": {
@@ -651,32 +652,32 @@
     "action": "attach",
     "cause": "sensor_offline",
     "severity": "sev2",
-    "reason": "Rule 9/10: the SOC is asking about S06-A offline since Day 20 00:00, and a page for exactly that problem is already open at S06 (opened Day 20 00:45), so attach and reply rather than open a new item.",
+    "reason": "Rule 9/10: the SOC is asking about S06-A, and that sensor already has an open page for the same problem (opened Day 20 00:45). S06-A has been offline since 00:00 and is still offline, so this message goes onto that page and we reply to the SOC.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
     "attach_to": "Open page at S06 for S06-A offline, opened Day 20 00:45",
-    "customer_reply": "Thanks for flagging this. We've tracked Briar Flat camera S06-A as offline since about midnight, and our on-call engineer was paged at 00:45 and is working on it. We'll send another update when there is progress, and the other Briar Flat sensors are not showing any faults right now."
+    "customer_reply": "Yes, we see Briar Flat camera S06-A (north fence line) offline since about midnight. Our on-call engineer was paged for it at 00:45 and the issue is still open. We will update you when it is back online, but we cannot give a time yet."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2747,
-   "output_tokens": 277,
-   "seconds": 3.1,
-   "key": "a1e0e73efea6e3de"
+   "input_tokens": 2769,
+   "output_tokens": 276,
+   "seconds": 3.3,
+   "key": "b57a8aee21adb42d"
   },
   "E33": {
    "decision": {
     "action": "page_now",
     "cause": "camera_shifted",
     "severity": "sev1",
-    "reason": "Rule 2: fence-line sensor S11-B (main gate) has no usable view (scene match 0.39, under 0.6) and it is still happening at night at high-risk site S11. Sharpness is fine at 0.82 and there is no maintenance, weather or open item, so a shifted camera is the likely cause.",
-    "page_summary": "S11-B (S11 Hawk Hill, main gate fence line): scene match 0.39 since 03:15, sharpness OK. Likely camera shifted. High-risk site, night.",
+    "reason": "Rule 2: fence-line sensor S11-B (main gate) has had no usable view since 03:15 (scene match 0.39, under 0.6) and it is still happening. S11 is high-risk and it is night. Sharpness is fine at 0.82, so a shifted camera is more likely than a dirty lens. No maintenance, weather or open item explains it.",
+    "page_summary": "S11-B (S11 Hawk Hill, main gate fence line): scene match 0.39 since 03:15, sharpness OK, likely camera shifted. High-risk site, night, gate unwatched.",
     "first_steps": [
-     "Pull a live frame from S11-B and compare it with the reference scene to confirm whether the camera moved or the view is blocked.",
-     "Check S11-A and S11-C for any sign of tampering or activity near the main gate around 03:15.",
-     "Ask the SOC to cover the S11 main gate by other means until the view is restored.",
-     "Arrange a field visit to re-aim and secure S11-B if the camera moved."
+     "Pull a live frame from S11-B and compare it to the reference scene to confirm shift or tamper.",
+     "Ask the customer SOC to treat the S11 main gate as unwatched and cover it another way.",
+     "Check S11-A for any activity near the gate area around 03:15.",
+     "Dispatch field ops to re-aim or secure S11-B. Check S11-C after, since its link runs via S11-B."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -685,8 +686,8 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2677,
-   "output_tokens": 379,
-   "seconds": 4.4,
+   "output_tokens": 397,
+   "seconds": 4.8,
    "key": "9c99204781129038"
   },
   "E34": {
@@ -694,23 +695,23 @@
     "action": "ticket",
     "cause": "mesh_link_degraded",
     "severity": "sev3",
-    "reason": "Rules 8 and 3 apply. S03-C is a yard sensor with a poor radio link: lowest SNR 6.73 dB and up to 29.6% frame drop. The problem is still ongoing after 45 minutes, and no view-loss readings were reported. It is daytime, the weather is clear, there is no maintenance window, and no item is already open.",
+    "reason": "Rules 3 and 8: S03-C is a yard sensor, not the perimeter, with a radio link problem (SNR down to 6.73 dB, frame drop up to 29.6%) ongoing for 45 minutes, and no view problem is reported. Clear weather, no maintenance window and no open items, so this is a next-business-day ticket.",
     "page_summary": null,
     "first_steps": [
-     "Check S03-B's mesh link health too, since S03-C relays through S03-B; treat any S03-B link issue as part of this same ticket.",
-     "Review S03-C SNR and frame-drop trend since 12:00 to see if it is worsening.",
-     "Confirm S03-C still has a usable view; if it degrades further, reassess.",
-     "If it persists, plan antenna/alignment check of the S03-C to S03-B link on the next site trip."
+     "Check S03-C's mesh link via relay S03-B: SNR and frame-drop trend since Day 23 12:00.",
+     "Check whether S03-B's own link to the site node shows any degradation, since S03-C relays through it.",
+     "Confirm S03-C's view is still usable (sharpness and scene match) despite the dropped frames.",
+     "If the link stays poor, plan an antenna alignment or obstruction check on the next site trip."
     ],
-    "ticket_title": "S03 Pine Hollow: S03-C yard sensor mesh link degraded (SNR 6.73 dB, 29.6% frame drop) via S03-B",
+    "ticket_title": "S03 Pine Hollow: S03-C (transformer yard) poor mesh link via S03-B, SNR 6.73 dB, frame drop 29.6%",
     "ticket_owner": "rf",
     "attach_to": null,
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2679,
-   "output_tokens": 400,
-   "seconds": 5.3,
+   "output_tokens": 527,
+   "seconds": 5.0,
    "key": "4d8670c20999db1e"
   },
   "E35": {
@@ -718,22 +719,22 @@
     "action": "ticket",
     "cause": "battery_low",
     "severity": "sev3",
-    "reason": "Rule 4: S12-A battery is at 29.8% and falling 0.49%/h, so it empties around Day 26 15:56, well after sunrise at 06:45. S12 is a standard-risk site, so this is a ticket, not a page.",
+    "reason": "Rule 4: at -0.49%/h, S12-A's battery (29.8%) empties around Day 26 15:56, well after sunrise at 06:45, so no page is needed even though S12 runs on solar only. The sensor is still online with a usable view, so this is a ticket.",
     "page_summary": null,
     "first_steps": [
-     "Check S12-A solar charging: panel output, panel soiling or shading, and charge controller status.",
-     "Compare S12-A against S12-B and S12-C to see whether the drain is limited to this sensor.",
-     "Plan a battery or panel check at S12 on the next site trip if the level keeps falling after daytime charging."
+     "Check S12-A battery and solar charging history to see why charge is falling overnight and not being fully replenished",
+     "Check that S12-A recharges after sunrise on Day 24; if it keeps falling, plan a site trip before Day 26",
+     "On the next S12 trip, inspect the S12-A solar panel, charge controller and battery health"
     ],
-    "ticket_title": "S12 Cedar Point: S12-A (fence line, north) battery low at 29.8%, draining 0.49%/h",
+    "ticket_title": "S12-A (Cedar Point, fence line north) battery low at 29.8%, draining 0.49%/h, est. empty Day 26 15:56",
     "ticket_owner": "field_ops",
     "attach_to": null,
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2719,
-   "output_tokens": 400,
-   "seconds": 4.7,
+   "output_tokens": 460,
+   "seconds": 5.6,
    "key": "fa60bad3e4c1e93f"
   },
   "E36": {
@@ -741,13 +742,13 @@
     "action": "page_now",
     "cause": "unknown",
     "severity": "sev1",
-    "reason": "Rule 1: all three sensors at high-risk site S01 (S01-A, S01-B, S01-C) have been offline together since 02:00 and are still offline at night. S02 shows the same symptom since 02:15, but no page is open for it, so there is nothing to attach to.",
-    "page_summary": "S01 Elm Ridge: S01-A, S01-B, S01-C all offline since 02:00, night, high-risk, fence line unwatched. S02 same since 02:15.",
+    "reason": "Rule 1: all three S01 sensors (A, B, C) have been offline together since 02:00 and are still down at night at a high-risk site. S02 in the same region went dark at 02:15 but has no open page to attach to.",
+    "page_summary": "S01 Elm Ridge: S01-A, S01-B, S01-C all offline since 02:00, both fence lines unwatched at night. S02 (east) also dark since 02:15.",
     "first_steps": [
-     "Check whether the S01 site node and its grid power are reachable to tell a power loss from a backhaul outage.",
-     "Compare with S02, offline since 02:15, to look for a shared regional power or backhaul cause.",
-     "Notify the customer SOC that the S01 perimeter is unwatched so they can cover it.",
-     "Dispatch field ops to S01 if the remote checks cannot restore it."
+     "Check S01 site node and grid power status, and whether the backhaul from S01 is reachable.",
+     "Compare with S02, which also went dark at 02:15 in the east region, to see if it is a shared regional power or backhaul outage.",
+     "Notify the customer SOC that S01's perimeter is unwatched so they can arrange other coverage.",
+     "If the site node is unreachable remotely, dispatch field ops to S01."
     ],
     "ticket_title": null,
     "ticket_owner": null,
@@ -755,55 +756,55 @@
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2899,
-   "output_tokens": 549,
-   "seconds": 6.2,
-   "key": "c646d58f256b80cf"
+   "input_tokens": 2907,
+   "output_tokens": 534,
+   "seconds": 5.8,
+   "key": "03f5dec9bbeaf19b"
   },
   "E37": {
    "decision": {
     "action": "attach",
     "cause": "unknown",
     "severity": "sev1",
-    "reason": "Rule 1: all three S02 sensors (S02-A, S02-B, S02-C) have been offline together since 02:15 at night. S01 in the same region went dark at 02:00 and already has an open page, so this attaches to that page instead of opening a second one.",
+    "reason": "Rule 1: all three S02 sensors (S02-A, S02-B, S02-C) have been offline together since 02:15 at night. S01 in the same east region went dark at 02:00 and is already paged, so this attaches to that page instead of opening a second one.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
-    "attach_to": "Open page for site S01 (sensors S01-A, S01-B, S01-C offline), opened Day 25 02:45. Add a note: S02 is also fully dark since 02:15, so the S02 fence line (S02-A, S02-B) is unwatched. Check for a shared regional power or backhaul cause, and treat S02 as its own site down if S01's cause does not explain it.",
+    "attach_to": "Open page for S01 (S01-A, S01-B, S01-C offline), opened Day 25 02:45, east region. Add S02: S02-A, S02-B and S02-C all offline since Day 25 02:15, still down at 03:00. Weather is clear and no maintenance is declared. Check for a shared regional power or backhaul cause across S01 and S02.",
     "customer_reply": null
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2996,
-   "output_tokens": 562,
-   "seconds": 6.1,
-   "key": "61fea141f7e8d04d"
+   "input_tokens": 3004,
+   "output_tokens": 563,
+   "seconds": 6.4,
+   "key": "03c1c017f3fac963"
   },
   "E38": {
    "decision": {
     "action": "customer_update",
     "cause": "none_found",
     "severity": "none",
-    "reason": "Rule 9: the SOC reports gray tiles at S10, but telemetry shows no symptoms at the site right now, no open items, no maintenance and clear weather, so there is nothing for us to fix and we reply to the SOC.",
+    "reason": "Rule 9: the SOC reports gray tiles at S10, but telemetry shows no current symptoms at the site, no open items and no maintenance or weather in the region, so nothing on our side needs work.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
     "ticket_owner": null,
     "attach_to": null,
-    "customer_reply": "Our telemetry for Fox Bend (S10) shows no current problems with sensors S10-A, S10-B or S10-C, so the site does not appear to be down on our side. Please refresh your dashboard, and if tiles still show gray, tell us which sensors are affected so we can look further."
+    "customer_reply": "Our telemetry shows no current problems at Fox Bend (S10). Sensors S10-A, S10-B and S10-C are not reporting any symptoms right now. The gray tiles may be on the dashboard side, so please try refreshing it, and let us know if they stay gray so we can look further."
    },
    "model": "claude-opus-5-5",
-   "input_tokens": 2561,
-   "output_tokens": 395,
-   "seconds": 4.2,
-   "key": "60f4a2251f1c5260"
+   "input_tokens": 2583,
+   "output_tokens": 357,
+   "seconds": 3.6,
+   "key": "8ef6d319616fd579"
   },
   "E39": {
    "decision": {
     "action": "no_action",
     "cause": "transient",
     "severity": "none",
-    "reason": "Rule 7: yard sensor S04-C at S04 went offline at 04:00 and was no longer offline at decision time after about 30 minutes, under the 45-minute limit. Nothing else is wrong at the site: no other symptoms, no maintenance, clear weather and no open items.",
+    "reason": "Rule 7: yard sensor S04-C at S04 went offline at 04:00 and recovered on its own after about 30 minutes, under the 45-minute limit. No other sensors at S04 show problems, there is no maintenance window, and the weather is clear.",
     "page_summary": null,
     "first_steps": [],
     "ticket_title": null,
@@ -813,32 +814,32 @@
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2639,
-   "output_tokens": 251,
+   "output_tokens": 250,
    "seconds": 3.5,
    "key": "e4dcfdea944a9f5d"
   },
   "E40": {
    "decision": {
     "action": "ticket",
-    "cause": "unknown",
+    "cause": "lens_obstructed",
     "severity": "sev2",
-    "reason": "Rule 2: S09-B is a fence-line sensor with no usable view (sharpness 0.19 < 0.5, scene match 0.45 < 0.6), and the problem is still happening. Stone Gap is a standard-risk site and it is daytime, so this is a ticket and the customer is told. There is no maintenance window, the weather is clear and nothing is open at the site, so rules 5, 6, 7 and 10 do not apply.",
+    "reason": "Rule 2: fence-line sensor S09-B (main gate) has no usable view (sharpness 0.19 < 0.5, scene match 0.45 < 0.6) and the problem is still ongoing. S09 is a standard-risk site and it is daytime (10:45), so this is a ticket and the customer is told.",
     "page_summary": null,
     "first_steps": [
-     "Pull current and recent frames from S09-B and compare them with the reference scene to tell an obstructed or dirty lens from a shifted camera.",
-     "Check the S09-B mount and lens on the next site trip, or sooner if the frames show tampering at the main gate.",
-     "After cleaning or realigning, confirm sharpness is at least 0.5 and scene match is at least 0.6.",
-     "Re-check before sunset (17:30): rule 2 calls for a page if a fence-line view is still unusable at night."
+     "Pull current and recent frames from S09-B and compare them with the reference scene. Check whether the low sharpness points to dirt or an obstruction on the lens, or whether the camera has moved.",
+     "Weather in the region is clear, so look for a physical cause such as debris, vegetation or a lens problem.",
+     "Schedule a site visit to clean, clear or realign S09-B, then confirm sharpness is at or above 0.5 and scene match at or above 0.6.",
+     "Confirm S09-C, which is relayed via S09-B, is unaffected."
     ],
-    "ticket_title": "S09-B (Stone Gap main gate fence line) unusable view since Day 28 10:00: sharpness 0.19, scene match 0.45",
+    "ticket_title": "S09 Stone Gap: S09-B (main gate fence line) unusable view since Day 28 10:00, sharpness 0.19, scene match 0.45",
     "ticket_owner": "field_ops",
     "attach_to": null,
-    "customer_reply": "Since about 10:00 today, sensor S09-B at Stone Gap (S09), which watches the main gate fence line, has not been giving a usable picture. The cause is not yet known. We have opened a ticket for our field team, and the other fence-line sensor S09-A is not affected. Until it is fixed, please give the main gate extra attention through your other means."
+    "customer_reply": "The main gate fence-line sensor S09-B at Stone Gap (S09) has had a degraded, unusable view since about 10:00 today, Day 28. We have opened a ticket for our field team to inspect and fix it, and we will update you when it is resolved. Until then, please consider other means of monitoring the main gate area."
    },
    "model": "claude-opus-5-5",
    "input_tokens": 2677,
-   "output_tokens": 811,
-   "seconds": 8.1,
+   "output_tokens": 775,
+   "seconds": 8.0,
    "key": "9630ae6be3cf94a3"
   }
  }
