@@ -33,7 +33,7 @@ SCHEMA = {
         "page_summary": {"type": ["string", "null"]},
         "first_steps": {"type": "array", "items": {"type": "string"}},
         "ticket_title": {"type": ["string", "null"]},
-        "ticket_owner": {"type": ["string", "null"], "enum": OWNERS + [None]},
+        "ticket_owner": {"anyOf": [{"type": "string", "enum": OWNERS}, {"type": "null"}]},
         "attach_to": {"type": ["string", "null"]},
         "customer_reply": {"type": ["string", "null"]},
     },
