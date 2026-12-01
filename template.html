@@ -14,7 +14,7 @@
 .sec h2{margin:0 0 10px}
 .cap{margin:0 0 16px;color:var(--ink-2);font-size:15px;max-width:44em}
 /* event viewer */
-.viewer{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.viewer{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
 .vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-bottom:1px solid var(--rule)}
 .vbar label{font:500 13px/1 var(--sans);color:var(--ink-2)}
 .vbar select{font:400 14px/1.2 var(--sans);padding:7px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);max-width:100%}
@@ -42,7 +42,7 @@
 .verdictline b{color:var(--ink)}
 .chg{font-size:13px;color:var(--ink-2);margin-top:6px}
 /* dashboard */
-.dash{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.dash{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
 .dtop{padding:16px 20px 4px}
 .dsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:6px 20px 18px}
 .dsum div{display:flex;flex-direction:column;gap:4px}
@@ -70,7 +70,7 @@
 .mt .miss{font-weight:500}
 .mt .miss::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
 /* timeline */
-.tl{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:14px 12px 10px}
+.tl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:14px 12px 10px}
 .tl svg{display:block;width:100%;height:auto}
 .tl text{font-family:var(--mono);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
 .tlkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 8px 2px;font-size:13px;color:var(--ink-2)}
@@ -257,13 +257,13 @@ dash();
  const dec=id=>best?best[id].action:EV[id].rules.action;
  D.events.forEach(e=>{const i=sites.findIndex(s=>s.id===e.site),cx=x(e.minute),cy=y(i)+rh/2,a=dec(e.id);let m;
   if(a==='page_now')m=`<circle cx="${cx}" cy="${cy}" r="5.2" fill="#1b1a17"/>`;
-  else if(a==='ticket')m=`<rect x="${cx-4.5}" y="${cy-4.5}" width="9" height="9" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.6"/>`;
-  else if(a==='attach')m=`<circle cx="${cx}" cy="${cy}" r="4.6" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/>`;
+  else if(a==='ticket')m=`<rect x="${cx-4.5}" y="${cy-4.5}" width="9" height="9" fill="#ffffff" stroke="#1b1a17" stroke-width="1.6"/>`;
+  else if(a==='attach')m=`<circle cx="${cx}" cy="${cy}" r="4.6" fill="#ffffff" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/>`;
   else if(a==='customer_update')m=`<path d="M${cx} ${cy-5.5}L${cx+5.5} ${cy}L${cx} ${cy+5.5}L${cx-5.5} ${cy}Z" fill="#2f6b4f"/>`;
   else m=`<line x1="${cx}" x2="${cx}" y1="${cy-5}" y2="${cy+5}" stroke="#6d6a62" stroke-width="1.6"/>`;
   g+=`<g class="tlm" data-ev="${e.id}" style="cursor:pointer"><title>${e.id} ${e.time} ${e.site}: ${ACT[a]}</title>${m}<rect x="${cx-7}" y="${cy-9}" width="14" height="18" fill="transparent"/></g>`;});
  g+='</svg>';
- const key=`<div class="tlkey"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.2" fill="#1b1a17"/></svg>Page</span><span><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.6"/></svg>Ticket</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#f4f2ec" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>Attach</span><span><svg viewBox="0 0 14 14"><path d="M7 1.5L12.5 7L7 12.5L1.5 7Z" fill="#2f6b4f"/></svg>Reply to SOC</span><span><svg viewBox="0 0 14 14"><line x1="7" x2="7" y1="2" y2="12" stroke="#6d6a62" stroke-width="1.6"/></svg>Log only</span><span>● high-risk site</span></div>`;
+ const key=`<div class="tlkey"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.2" fill="#1b1a17"/></svg>Page</span><span><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" fill="#ffffff" stroke="#1b1a17" stroke-width="1.6"/></svg>Ticket</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#ffffff" stroke="#1b1a17" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>Attach</span><span><svg viewBox="0 0 14 14"><path d="M7 1.5L12.5 7L7 12.5L1.5 7Z" fill="#2f6b4f"/></svg>Reply to SOC</span><span><svg viewBox="0 0 14 14"><line x1="7" x2="7" y1="2" y2="12" stroke="#6d6a62" stroke-width="1.6"/></svg>Log only</span><span>● high-risk site</span></div>`;
  $('#tl').innerHTML=g+key;
  document.querySelectorAll('.tlm').forEach(m=>m.addEventListener('click',()=>{show(m.dataset.ev);document.getElementById('viewer-sec').scrollIntoView({behavior:'smooth'});}));
 })();
